@@ -6,7 +6,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 
-import { ClockIcon, SheetIcon } from "../components/Icons";
+import { CheckIcon, ClockIcon, SheetIcon } from "../components/Icons";
 import { GoIcon, Ring, SubjectGlyph, Words } from "../components/Motion";
 import { Empty, Load } from "../components/States";
 import type { Index, Subject, Topic } from "../lib/bank";
@@ -46,17 +46,27 @@ const go = (
   </span>
 );
 
+/** The topic buttons under "Pick a topic". With `seenBy` each shows seen / total, and a topic seen in full gets a tick. */
 function TopicChips({ topics, to, kind, lang, seenBy }: { topics: Topic[]; to: (topic: Topic) => string; kind: "mcq" | "qa"; lang: string; seenBy?: Map<string, [number, number]> }) {
   return (
     <ul>
-      {topics.map((topic, index) => (
-        <li key={topic.slug} style={nth(Math.min(index, 14))}>
-          <Link className="btn btn--quiet btn--small" to={to(topic)}>
-            {topic.name}
-            <span className={`topics__n${seenBy && (topic[kind][lang] ?? 0) > 0 && (seenBy.get(topic.slug)?.[0] ?? 0) >= (topic[kind][lang] ?? 0) ? " topics__n--done" : ""}`}>{seenBy ? `${num(Math.min(seenBy.get(topic.slug)?.[0] ?? 0, topic[kind][lang] ?? 0))} / ${num(topic[kind][lang] ?? 0)}` : num(topic[kind][lang] ?? 0)}</span>
-          </Link>
-        </li>
-      ))}
+      {topics.map((topic, index) => {
+        const total = topic[kind][lang] ?? 0;
+        const seen = seenBy ? Math.min(seenBy.get(topic.slug)?.[0] ?? 0, total) : null;
+        const done = seen !== null && total > 0 && seen === total;
+        return (
+          <li key={topic.slug} style={nth(Math.min(index, 14))}>
+            <Link className="btn btn--quiet btn--small" to={to(topic)}>
+              {topic.name}
+              <span className={done ? "topics__n topics__n--done" : "topics__n"}>
+                {done && <CheckIcon />}
+                {seen === null ? num(total) : `${num(seen)} / ${num(total)}`}
+                {done && <span className="visually-hidden">, finished</span>}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
