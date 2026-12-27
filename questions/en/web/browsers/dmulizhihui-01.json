@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this page log, in order?\n```js\nconsole.log(\"sync\");\nqueueMicrotask(() => console.log(\"micro\"));\nsetTimeout(() => console.log(\"timer\"), 0);\n```",
+    "options": ["sync, timer, micro", "micro, sync, timer", "sync, micro, timer", "timer, sync, micro"],
+    "answer": 2,
+    "explanation": "The synchronous log runs first. Microtasks run after the current script finishes and before the next task, so the timer callback runs last."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which browser API lets a page observe when an element enters or leaves a viewport without polling its position on every scroll event?",
+    "options": ["IntersectionObserver", "MutationObserver", "ResizeObserver", "PerformanceObserver"],
+    "answer": 0,
+    "explanation": "IntersectionObserver reports changes in the intersection between a target and a root such as the viewport."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does `history.pushState({ page: 2 }, \"\", \"/items?page=2\")` do when it succeeds?",
+    "options": ["It reloads the page from the server", "It changes the URL and adds a history entry without a navigation", "It replaces every previous history entry", "It changes the URL only after the user presses Back"],
+    "answer": 1,
+    "explanation": "pushState adds a session-history entry and updates the address bar without loading the new URL."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Given `const p = new URLSearchParams(\"tag=js&tag=css\")`, what does `p.get(\"tag\")` return?",
+    "options": ["js,css", "css", "undefined", "js"],
+    "answer": 3,
+    "explanation": "get returns the first value associated with a key. getAll(\"tag\") would return both values in order."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What kind of value does `localStorage.getItem(\"count\")` return when the key exists?",
+    "options": ["A string", "A number inferred from the text", "A Promise", "A JavaScript object"],
+    "answer": 0,
+    "explanation": "Web Storage stores string values. Code that needs a number or object must convert or parse the returned string."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How does a page cancel an in-flight fetch that was started with an AbortController?",
+    "options": ["Call `fetch.cancel()` with the request URL", "Set `response.cancelled = true`", "Call `controller.abort()` on the controller whose signal was passed to fetch", "Remove the fetch promise from memory"],
+    "answer": 2,
+    "explanation": "Passing `controller.signal` to fetch connects that request to the controller, and controller.abort() signals cancellation."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which statement about `document.querySelectorAll(\".card\")` is correct?",
+    "options": ["It returns a live HTMLCollection", "It returns a static NodeList", "It returns only the first matching element", "It returns a Promise for matching elements"],
+    "answer": 1,
+    "explanation": "querySelectorAll returns a static NodeList. Later DOM changes do not add new matches to that returned collection."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does `navigator.sendBeacon(url, data)` primarily provide?",
+    "options": ["A synchronous request whose response blocks page unload", "A way to execute code in a service worker immediately", "A way to stream a large file to a server", "A small asynchronous upload that can continue while a document is being unloaded"],
+    "answer": 3,
+    "explanation": "sendBeacon is intended for small, fire-and-forget reports such as analytics when a page is closing or navigating away."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which API returns a MediaQueryList that can be checked against a CSS media query in JavaScript?",
+    "options": ["window.matchMedia()", "document.mediaQuery()", "window.getComputedMedia()", "navigator.media()"],
+    "answer": 0,
+    "explanation": "window.matchMedia(query) returns a MediaQueryList with a matches property and change events."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is a key property of IndexedDB compared with localStorage?",
+    "options": ["IndexedDB is available only to service workers", "IndexedDB stores only UTF-8 strings", "IndexedDB provides an asynchronous database for structured values", "IndexedDB always sends its records with HTTP requests"],
+    "answer": 2,
+    "explanation": "IndexedDB is an asynchronous browser database that can store structured clone values and supports indexed object stores."
+  }
+]
