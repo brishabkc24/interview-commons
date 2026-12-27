@@ -11,9 +11,26 @@ coding at all.
 | Fix a bug or build a feature | See [Change the code](#change-the-code). |
 
 New here? Pick an issue labelled
-[good first issue](https://github.com/brishabkc24/interview-commons/labels/good%20first%20issue),
-comment "I'll take this" so nobody else writes the same questions, and open a
-pull request within a week or so.
+[good first issue](https://github.com/brishabkc24/interview-commons/labels/good%20first%20issue).
+
+## Before you start
+
+These keep work from being done twice and reviews quick.
+
+1. **Claim the issue.** Comment "I'll take this" on it before you start. The
+   first comment holds it. If someone else has claimed it, pick another.
+2. **One at a time.** Hold one issue and one open pull request at a time. When
+   yours is merged, take the next.
+3. **A claim lasts seven days.** With no pull request by then, the issue is
+   open to others again.
+4. **It must be your own work.** Tools may help you, AI assistants included,
+   but you must have read, run and understood everything you send, and you
+   answer the review yourself. Say in the pull request how you tried it.
+5. **No unattended agents.** A pull request opened by a bot or an automated
+   agent, or with commits not under your own account, is closed.
+
+A pull request that skips these may be closed with a pointer back here. Open
+it again once it fits.
 
 ## Add questions
 

@@ -4,6 +4,12 @@
 
 ## Checklist
 
+For every pull request:
+
+- [ ] I commented "I'll take this" on the issue before starting (or there is no issue)
+- [ ] This is my only open pull request here
+- [ ] I tried this myself, the commits are under my own account, and the description says how I tried it
+
 For new questions:
 
 - [ ] One new file at `questions/en/<subject>/<topic>/<my-github-name>-NN.json`
