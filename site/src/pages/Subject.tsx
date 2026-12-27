@@ -46,14 +46,14 @@ const go = (
   </span>
 );
 
-function TopicChips({ topics, to, kind, lang }: { topics: Topic[]; to: (topic: Topic) => string; kind: "mcq" | "qa"; lang: string }) {
+function TopicChips({ topics, to, kind, lang, seenBy }: { topics: Topic[]; to: (topic: Topic) => string; kind: "mcq" | "qa"; lang: string; seenBy?: Map<string, [number, number]> }) {
   return (
     <ul>
       {topics.map((topic, index) => (
         <li key={topic.slug} style={nth(Math.min(index, 14))}>
           <Link className="btn btn--quiet btn--small" to={to(topic)}>
             {topic.name}
-            <span className="topics__n">{num(topic[kind][lang] ?? 0)}</span>
+            <span className={`topics__n${seenBy && (topic[kind][lang] ?? 0) > 0 && (seenBy.get(topic.slug)?.[0] ?? 0) >= (topic[kind][lang] ?? 0) ? " topics__n--done" : ""}`}>{seenBy ? `${num(Math.min(seenBy.get(topic.slug)?.[0] ?? 0, topic[kind][lang] ?? 0))} / ${num(topic[kind][lang] ?? 0)}` : num(topic[kind][lang] ?? 0)}</span>
           </Link>
         </li>
       ))}
@@ -200,7 +200,7 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
                         <path d="m4 6 4 4 4-4" />
                       </svg>
                     </summary>
-                    <TopicChips topics={topics} kind="mcq" lang={lang} to={(topic) => `/practice/${subject.slug}?topic=${topic.slug}`} />
+                    <TopicChips topics={topics} kind="mcq" lang={lang} seenBy={seenBy} to={(topic) => `/practice/${subject.slug}?topic=${topic.slug}`} />
                   </details>
                 </li>
               );
