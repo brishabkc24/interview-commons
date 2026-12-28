@@ -107,6 +107,10 @@ function LanguagePicker() {
   return (
     <label className="langpick">
       <span className="visually-hidden">Language of the questions</span>
+      {/* On a narrow phone the box has no room for a language's name, so it shows the code. */}
+      <span className="langpick__code" aria-hidden="true">
+        {lang}
+      </span>
       <select className="input" value={lang} onChange={(event) => setLang(event.target.value)}>
         {languages.map((language) => (
           <option key={language.code} value={language.code}>

@@ -2,7 +2,19 @@
  * the line under an answered question, and the Contribute screen. */
 
 .top__side { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
-.langpick select { min-height: 36px; padding-block: 0; font-size: var(--text-sm); }
+.langpick { position: relative; flex-shrink: 0; }
+.langpick select { width: auto; min-height: 36px; padding-block: 0; font-size: var(--text-sm); }
+.langpick__code { display: none; }
+/* A narrow phone has no room for a language's name, so the box shows its code over a select with unseen text. */
+@media (max-width: 40rem) {
+  .top__row { gap: var(--space-sm); }
+  .top__side { flex-shrink: 0; gap: var(--space-xs); }
+  .langpick select { width: 3.5rem; padding-left: var(--space-xs); background-position: right var(--space-xs) center; color: transparent; }
+  .langpick select option { color: var(--color-ink); }
+  .langpick__code { position: absolute; inset-block: 0; left: var(--space-xs); display: flex; align-items: center; color: var(--color-ink); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; pointer-events: none; }
+}
+/* Under 360px the picker leaves no room for the site's name, so the mark stands alone. */
+@media (max-width: 22.4rem) { .top__row:has(.langpick) .wordmark .grad { display: none; } }
 
 .foot { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
 .foot p { max-width: none; }
