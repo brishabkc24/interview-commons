@@ -1,1 +1,142 @@
-[{"id": 1, "kind": "mcq", "difficulty": 3, "text": "12 hommes peuvent terminer un travail en 9 jours. Après 3 jours, 6 hommes partent et 4 femmes arrivent ; une femme fait la moitié du travail d'un homme. Combien de jours supplémentaires faut-il ?", "options": ["6 jours", "9 jours", "7,2 jours", "12 jours"], "answer": 1, "explanation": "Il reste $12 \\times 6 = 72$ journées-homme de travail. La nouvelle équipe compte 6 hommes plus 4 femmes, soit l'équivalent de 8 hommes, donc il faut $72 \\div 8 = 9$ jours."}, {"id": 2, "kind": "mcq", "difficulty": 3, "text": "A peut nettoyer une salle de serveurs en 6 jours et B en 9 jours. Ils travaillent un jour sur deux, A le premier jour, B le deuxième, et ainsi de suite. Quel jour le nettoyage est-il terminé ?", "options": ["Jour 8", "Jour 7", "Jour 6", "Jour 9"], "answer": 1, "explanation": "Chaque paire de deux jours fait $\\frac{1}{6} + \\frac{1}{9} = \\frac{5}{18}$ du travail. Trois paires (6 jours) font $\\frac{15}{18}$, et le travail de A le jour 7, $\\frac{3}{18}$, termine le nettoyage."}, {"id": 3, "kind": "mcq", "difficulty": 1, "text": "P, Q et R peuvent chacun terminer un travail seuls en 6, 8 et 12 jours respectivement. Quel est le rapport de leurs efficacités P : Q : R ?", "options": ["3 : 4 : 6", "6 : 4 : 3", "2 : 3 : 4", "4 : 3 : 2"], "answer": 3, "explanation": "L'efficacité est l'inverse du temps : $\\frac{1}{6} : \\frac{1}{8} : \\frac{1}{12}$ ; en multipliant par 24, on obtient 4 : 3 : 2."}, {"id": 4, "kind": "mcq", "difficulty": 2, "text": "Neha termine 40 % d'une tâche en 8 jours, et Sujan termine 25 % de la même tâche en 3 jours. Combien de temps leur faut-il pour faire toute la tâche ensemble ?", "options": ["16 jours", "8 jours", "7,5 jours", "6 jours"], "answer": 2, "explanation": "Neha seule a besoin de 20 jours et Sujan de 12 jours. Ensemble, $\\frac{1}{20} + \\frac{1}{12} = \\frac{2}{15}$ par jour, donc $\\frac{15}{2} = 7,5$ jours."}, {"id": 5, "kind": "mcq", "difficulty": 2, "text": "Ravi fait $\\frac{3}{5}$ d'un travail en 12 jours, puis Suman termine le reste en 6 jours. Combien de temps leur faudrait-il pour faire tout le travail ensemble ?", "options": ["$8\\frac{4}{7}$ jours", "$8\\frac{1}{2}$ jours", "9 jours", "$17\\frac{1}{2}$ jours"], "answer": 0, "explanation": "Ravi seul a besoin de 20 jours et Suman, qui a fait $\\frac{2}{5}$ en 6 jours, a besoin de 15 jours. Ensemble, $\\frac{1}{20} + \\frac{1}{15} = \\frac{7}{60}$ par jour, donc $\\frac{60}{7} = 8\\frac{4}{7}$ jours."}, {"id": 6, "kind": "mcq", "difficulty": 3, "text": "24 ouvriers peuvent terminer un travail en 40 jours. L'entrepreneur veut le terminer en 34 jours en ajoutant 8 ouvriers en cours de route. Après combien de jours les 8 doivent-ils arriver ?", "options": ["16 jours", "12 jours", "18 jours", "6 jours"], "answer": 0, "explanation": "Le travail représente 960 journées-ouvrier. Si les 8 arrivent après x jours : $24x + 32(34 - x) = 960$, donc $8x = 128$ et x = 16."}, {"id": 7, "kind": "mcq", "difficulty": 1, "text": "Les salaires sont partagés selon le travail fait. Un ouvrier a fait $\\frac{2}{5}$ d'un travail et un autre en a fait $\\frac{3}{8}$. Qui est payé le plus ?", "options": ["Celui qui a fait $\\frac{3}{8}$", "Cela dépend du salaire total", "Les deux sont payés pareil", "Celui qui a fait $\\frac{2}{5}$"], "answer": 3, "explanation": "$\\frac{2}{5} = 0,4$ est plus grand que $\\frac{3}{8} = 0,375$, donc cet ouvrier reçoit la plus grande part."}, {"id": 8, "kind": "mcq", "difficulty": 1, "text": "Un testeur de logiciels termine $\\frac{3}{8}$ d'un plan de test en 9 jours. Au même rythme, combien de jours faut-il pour tout le plan de test ?", "options": ["27 jours", "15 jours", "24 jours", "21 jours"], "answer": 2, "explanation": "$\\frac{3}{8}$ prend 9 jours, donc $\\frac{1}{8}$ prend 3 jours et tout le plan prend $8 \\times 3 = 24$ jours."}, {"id": 9, "kind": "mcq", "difficulty": 2, "text": "A peut faire la moitié d'un travail en 6 jours, et B peut faire un tiers du même travail en 5 jours. En travaillant ensemble, combien de temps leur faudra-t-il pour tout le travail ?", "options": ["13,5 jours", "$6\\frac{2}{3}$ jours", "$3\\frac{1}{3}$ jours", "$5\\frac{5}{11}$ jours"], "answer": 1, "explanation": "A seul a besoin de 12 jours et B seul de 15 jours, donc ensemble $\\frac{12 \\times 15}{27} = \\frac{20}{3} = 6\\frac{2}{3}$ jours."}, {"id": 10, "kind": "mcq", "difficulty": 3, "text": "A peut faire un travail en 20 jours et B en 30 jours. A commence seul, B arrive plus tard, et le travail est terminé 14 jours après le début de A. Après combien de jours B est-il arrivé ?", "options": ["Après 5 jours", "Après 6 jours", "Après 9 jours", "Après 4 jours"], "answer": 0, "explanation": "A travaille les 14 jours et fait $\\frac{14}{20} = \\frac{7}{10}$. B fait les autres $\\frac{3}{10}$, ce qui lui prend 9 jours, donc il est arrivé après $14 - 9 = 5$ jours."}]
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "12 hommes peuvent terminer un travail en 9 jours. Après 3 jours, 6 hommes partent et 4 femmes arrivent ; une femme fait la moitié du travail d'un homme. Combien de jours supplémentaires faut-il ?",
+    "options": [
+      "6 jours",
+      "9 jours",
+      "7,2 jours",
+      "12 jours"
+    ],
+    "answer": 1,
+    "explanation": "Il reste $12 \\times 6 = 72$ journées-homme de travail. La nouvelle équipe compte 6 hommes plus 4 femmes, soit l'équivalent de 8 hommes, donc il faut $72 \\div 8 = 9$ jours."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A peut nettoyer une salle de serveurs en 6 jours et B en 9 jours. Ils travaillent un jour sur deux, A le premier jour, B le deuxième, et ainsi de suite. Quel jour le nettoyage est-il terminé ?",
+    "options": [
+      "Jour 8",
+      "Jour 7",
+      "Jour 6",
+      "Jour 9"
+    ],
+    "answer": 1,
+    "explanation": "Chaque paire de deux jours fait $\\frac{1}{6} + \\frac{1}{9} = \\frac{5}{18}$ du travail. Trois paires (6 jours) font $\\frac{15}{18}$, et le travail de A le jour 7, $\\frac{3}{18}$, termine le nettoyage."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "P, Q et R peuvent chacun terminer un travail seuls en 6, 8 et 12 jours respectivement. Quel est le rapport de leurs efficacités P : Q : R ?",
+    "options": [
+      "3 : 4 : 6",
+      "6 : 4 : 3",
+      "2 : 3 : 4",
+      "4 : 3 : 2"
+    ],
+    "answer": 3,
+    "explanation": "L'efficacité est l'inverse du temps : $\\frac{1}{6} : \\frac{1}{8} : \\frac{1}{12}$ ; en multipliant par 24, on obtient 4 : 3 : 2."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Neha termine 40 % d'une tâche en 8 jours, et Sujan termine 25 % de la même tâche en 3 jours. Combien de temps leur faut-il pour faire toute la tâche ensemble ?",
+    "options": [
+      "16 jours",
+      "8 jours",
+      "7,5 jours",
+      "6 jours"
+    ],
+    "answer": 2,
+    "explanation": "Neha seule a besoin de 20 jours et Sujan de 12 jours. Ensemble, $\\frac{1}{20} + \\frac{1}{12} = \\frac{2}{15}$ par jour, donc $\\frac{15}{2} = 7{,}5$ jours."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ravi fait $\\frac{3}{5}$ d'un travail en 12 jours, puis Suman termine le reste en 6 jours. Combien de temps leur faudrait-il pour faire tout le travail ensemble ?",
+    "options": [
+      "$8\\frac{4}{7}$ jours",
+      "$8\\frac{1}{2}$ jours",
+      "9 jours",
+      "$17\\frac{1}{2}$ jours"
+    ],
+    "answer": 0,
+    "explanation": "Ravi seul a besoin de 20 jours et Suman, qui a fait $\\frac{2}{5}$ en 6 jours, a besoin de 15 jours. Ensemble, $\\frac{1}{20} + \\frac{1}{15} = \\frac{7}{60}$ par jour, donc $\\frac{60}{7} = 8\\frac{4}{7}$ jours."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "24 ouvriers peuvent terminer un travail en 40 jours. L'entrepreneur veut le terminer en 34 jours en ajoutant 8 ouvriers en cours de route. Après combien de jours les 8 doivent-ils arriver ?",
+    "options": [
+      "16 jours",
+      "12 jours",
+      "18 jours",
+      "6 jours"
+    ],
+    "answer": 0,
+    "explanation": "Le travail représente 960 journées-ouvrier. Si les 8 arrivent après x jours : $24x + 32(34 - x) = 960$, donc $8x = 128$ et x = 16."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Les salaires sont partagés selon le travail fait. Un ouvrier a fait $\\frac{2}{5}$ d'un travail et un autre en a fait $\\frac{3}{8}$. Qui est payé le plus ?",
+    "options": [
+      "Celui qui a fait $\\frac{3}{8}$",
+      "Cela dépend du salaire total",
+      "Les deux sont payés pareil",
+      "Celui qui a fait $\\frac{2}{5}$"
+    ],
+    "answer": 3,
+    "explanation": "$\\frac{2}{5} = 0{,}4$ est plus grand que $\\frac{3}{8} = 0{,}375$, donc cet ouvrier reçoit la plus grande part."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Un testeur de logiciels termine $\\frac{3}{8}$ d'un plan de test en 9 jours. Au même rythme, combien de jours faut-il pour tout le plan de test ?",
+    "options": [
+      "27 jours",
+      "15 jours",
+      "24 jours",
+      "21 jours"
+    ],
+    "answer": 2,
+    "explanation": "$\\frac{3}{8}$ prend 9 jours, donc $\\frac{1}{8}$ prend 3 jours et tout le plan prend $8 \\times 3 = 24$ jours."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A peut faire la moitié d'un travail en 6 jours, et B peut faire un tiers du même travail en 5 jours. En travaillant ensemble, combien de temps leur faudra-t-il pour tout le travail ?",
+    "options": [
+      "13,5 jours",
+      "$6\\frac{2}{3}$ jours",
+      "$3\\frac{1}{3}$ jours",
+      "$5\\frac{5}{11}$ jours"
+    ],
+    "answer": 1,
+    "explanation": "A seul a besoin de 12 jours et B seul de 15 jours, donc ensemble $\\frac{12 \\times 15}{27} = \\frac{20}{3} = 6\\frac{2}{3}$ jours."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A peut faire un travail en 20 jours et B en 30 jours. A commence seul, B arrive plus tard, et le travail est terminé 14 jours après le début de A. Après combien de jours B est-il arrivé ?",
+    "options": [
+      "Après 5 jours",
+      "Après 6 jours",
+      "Après 9 jours",
+      "Après 4 jours"
+    ],
+    "answer": 0,
+    "explanation": "A travaille les 14 jours et fait $\\frac{14}{20} = \\frac{7}{10}$. B fait les autres $\\frac{3}{10}$, ce qui lui prend 9 jours, donc il est arrivé après $14 - 9 = 5$ jours."
+  }
+]
