@@ -1,0 +1,101 @@
+[
+  {
+    "id": "apt-percentages-01-q01",
+    "kind": "mcq",
+    "difficulty": "easy",
+    "text": "¿Cuánto es el 20 % de 450?",
+    "options": ["80", "90", "100", "110"],
+    "answer": 1,
+    "explanation": "20 % de 450 = 0,20 × 450 = 90."
+  },
+  {
+    "id": "apt-percentages-01-q02",
+    "kind": "mcq",
+    "difficulty": "easy",
+    "text": "Un artículo cuesta 800 rupias después de un descuento del 20 %. ¿Cuál era su precio original?",
+    "options": ["960 rupias", "1000 rupias", "1020 rupias", "1040 rupias"],
+    "answer": 1,
+    "explanation": "Después de un descuento del 20 % se paga el 80 % del precio original, así que el precio original = 800 / 0,80 = 1000 rupias."
+  },
+  {
+    "id": "apt-percentages-01-q03",
+    "kind": "mcq",
+    "difficulty": "medium",
+    "text": "Si el precio de un producto aumenta un 25 %, ¿en qué porcentaje debe reducirse el consumo para que el gasto total no cambie?",
+    "options": ["20 %", "25 %", "30 %", "16,67 %"],
+    "answer": 0,
+    "explanation": "Un aumento del 25 % multiplica el precio por 1,25. Para compensarlo, el consumo debe multiplicarse por 1 / 1,25 = 0,80, es decir, una reducción del 20 %."
+  },
+  {
+    "id": "apt-percentages-01-q04",
+    "kind": "mcq",
+    "difficulty": "easy",
+    "text": "En un examen, un estudiante obtuvo 420 de 600 puntos. ¿Qué porcentaje obtuvo?",
+    "options": ["65 %", "70 %", "75 %", "72 %"],
+    "answer": 1,
+    "explanation": "420 / 600 = 0,70, es decir, 70 %."
+  },
+  {
+    "id": "apt-percentages-01-q05",
+    "kind": "numeric",
+    "difficulty": "medium",
+    "text": "La población de una ciudad es de 50 000 habitantes y aumenta un 10 % cada año. ¿Cuál será la población después de 2 años?",
+    "unit": "habitantes",
+    "answer": 60500,
+    "explanation": "Después de 2 años: 50 000 × 1,10 × 1,10 = 50 000 × 1,21 = 60 500."
+  },
+  {
+    "id": "apt-percentages-01-q06",
+    "kind": "mcq",
+    "difficulty": "medium",
+    "text": "Si A gana un 20 % más que B, ¿qué porcentaje menos que A gana B?",
+    "options": ["20 %", "16,67 %", "25 %", "15 %"],
+    "answer": 1,
+    "explanation": "Si B gana 100, A gana 120. B gana 20 menos que A, y 20 / 120 = 16,67 %."
+  },
+  {
+    "id": "apt-percentages-01-q07",
+    "kind": "mcq",
+    "difficulty": "easy",
+    "text": "¿Qué fracción equivale al 37,5 %?",
+    "options": ["3/8", "5/8", "2/5", "3/4"],
+    "answer": 0,
+    "explanation": "37,5 % = 37,5 / 100 = 375 / 1000 = 3/8."
+  },
+  {
+    "id": "apt-percentages-01-q08",
+    "kind": "numeric",
+    "difficulty": "hard",
+    "text": "Una mezcla de 40 litros contiene un 25 % de alcohol. ¿Cuántos litros de agua deben agregarse para que el alcohol sea el 20 % de la mezcla?",
+    "unit": "litros",
+    "answer": 10,
+    "explanation": "El alcohol es el 25 % de 40 = 10 litros y no cambia. Para que 10 litros sean el 20 %, la mezcla total debe ser 10 / 0,20 = 50 litros, así que se agregan 50 − 40 = 10 litros de agua."
+  },
+  {
+    "id": "apt-percentages-01-q09",
+    "kind": "mcq",
+    "difficulty": "medium",
+    "text": "Un número aumenta un 10 % y luego disminuye un 10 %. ¿Cuál es el cambio neto?",
+    "options": ["Sin cambio", "Disminución del 1 %", "Aumento del 1 %", "Disminución del 2 %"],
+    "answer": 1,
+    "explanation": "Partiendo de 100: 100 × 1,10 = 110 y luego 110 × 0,90 = 99, una disminución neta del 1 %."
+  },
+  {
+    "id": "apt-percentages-01-q10",
+    "kind": "mcq",
+    "difficulty": "hard",
+    "text": "En una elección entre dos candidatos, el ganador obtuvo el 60 % de los votos válidos y ganó por 8000 votos. ¿Cuántos votos válidos se emitieron en total?",
+    "options": ["32 000", "40 000", "48 000", "50 000"],
+    "answer": 1,
+    "explanation": "El ganador obtuvo el 60 % y el perdedor el 40 %, una diferencia del 20 % del total. Si el 20 % equivale a 8000 votos, el total es 8000 / 0,20 = 40 000."
+  },
+  {
+    "id": "apt-percentages-01-q11",
+    "kind": "numeric",
+    "difficulty": "medium",
+    "text": "Un artículo se vende por 920 rupias con una ganancia del 15 %. ¿Cuál fue su precio de costo?",
+    "unit": "rupias",
+    "answer": 800,
+    "explanation": "El precio de venta es el 115 % del precio de costo, así que el precio de costo = 920 / 1,15 = 800 rupias."
+  }
+]
