@@ -5,7 +5,8 @@
       "name": "English"
     },
     { "code": "fr", "name": "Français" },
-    { "code": "pt", "name": "Português" }
+    { "code": "pt", "name": "Português" },
+    {"code":"es","name":"Español"}
   ],
   "subjects": [
     {
