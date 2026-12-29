@@ -9,7 +9,7 @@ import { Rich } from "../components/Rich";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { isRight, loadTopic } from "../lib/bank";
 import type { Given } from "../lib/bank";
-import { useBank, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
 import { displayOrder, randomSeed } from "../lib/shuffle";
 import { rateCard, record } from "../lib/store";
 
@@ -22,6 +22,7 @@ export function QuestionPage() {
 function OneQuestion({ subject, topic, file, id }: { subject: string; topic: string; file: string; id: string }) {
   const bank = useBank();
   const lang = useLang();
+  const dir = useDir();
   const index = bank.data;
   const loaded = useLoad(async () => (index ? loadTopic(index, lang, subject, topic) : undefined), [index, lang, subject, topic]);
   const question = loaded.data?.find((item) => item.file === file && String(item.id) === id);
@@ -46,7 +47,7 @@ function OneQuestion({ subject, topic, file, id }: { subject: string; topic: str
   if (question.kind === "qa") {
     return (
       <div data-exam={subject} className="onequestion">
-        <article className="card__face">
+        <article dir={dir} className="card__face">
           <div className="question__head">
             <small className="card__topic">{question.topicName}</small>
             <SaveButton uid={question.uid} />

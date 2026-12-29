@@ -10,7 +10,7 @@ import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { loadByUids, subjectOf } from "../lib/bank";
 import type { Question } from "../lib/bank";
 import { plural } from "../lib/format";
-import { useBank, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
 import { dueCards, useStore } from "../lib/store";
 
 export function Saved() {
@@ -68,6 +68,7 @@ function SavedList() {
 }
 
 function SavedItem({ question, lang }: { question: Question; lang: string }) {
+  const dir = useDir();
   const [open, setOpen] = useState(false);
   const save = <SaveButton uid={question.uid} />;
   const show = (
@@ -80,7 +81,7 @@ function SavedItem({ question, lang }: { question: Question; lang: string }) {
 
   if (question.kind === "qa") {
     return (
-      <article className="question">
+      <article dir={dir} className="question">
         <div className="question__head">
           <small className="muted">{question.topicName}</small>
           {save}

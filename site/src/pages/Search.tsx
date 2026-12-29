@@ -6,7 +6,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { loadSearch } from "../lib/bank";
 import type { Found } from "../lib/bank";
-import { useBank, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
 
 const MOST = 60;
 const KIND: Record<string, string> = { mcq: "Multiple choice", multi: "Choose all", tf: "True or false", num: "Type the number", order: "Put in order", qa: "Card" };
@@ -14,6 +14,7 @@ const KIND: Record<string, string> = { mcq: "Multiple choice", multi: "Choose al
 export function Search() {
   const bank = useBank();
   const lang = useLang();
+  const dir = useDir();
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const asked = useDeferredValue(query);
@@ -73,7 +74,7 @@ export function Search() {
             {rows.map(([subject, topic, file, id, kind, text]) => (
               <li key={`${subject}/${topic}/${file}#${id}`} data-exam={subject}>
                 <Link className="row" to={`/q/${subject}/${topic}/${file}/${id}`}>
-                  <span className="row__title row__title--small clip">{text}</span>
+                  <span dir={dir} className="row__title row__title--small clip">{text}</span>
                   <span className="row__text">
                     {names.get(`${subject}/${topic}`)} · {KIND[kind]}
                   </span>

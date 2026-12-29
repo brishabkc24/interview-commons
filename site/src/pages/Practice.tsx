@@ -17,7 +17,7 @@ import type { Pip } from "../components/Shell";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { isRight, loadByUids, loadPool, nextSet, shuffled } from "../lib/bank";
 import type { Given, Question } from "../lib/bank";
-import { useBank, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
 import { displayOrder, randomSeed } from "../lib/shuffle";
 import { getStore, record } from "../lib/store";
 
@@ -91,6 +91,7 @@ type SetProps = {
 const PRAISE = ["Keep at it", "A fair start", "Getting there", "Good work", "Excellent", "Perfect score"];
 
 export function PracticeSet({ subject, lang, questions, title, back, backName, onAgain, onDone }: SetProps) {
+  const dir = useDir();
   const [index, setIndex] = useState(0);
   const [picks, setPicks] = useState<Record<string, Given>>({});
   const [done, setDone] = useState(false);
@@ -186,7 +187,7 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
               return (
                 <li key={q.uid} style={{ "--i": place } as CSSProperties}>
                   <div className="row">
-                    <span className="row__text clip">
+                    <span dir={dir} className="row__text clip">
                       {place + 1}. <Rich text={withoutFigures(q.text)} />
                     </span>
                     <span className="row__side">
