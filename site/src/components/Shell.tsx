@@ -12,15 +12,17 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { REPO, SITE_NAME } from "../lib/brand";
 import { useBank, useLang } from "../lib/hooks";
 import { setLang, setTheme, useStore } from "../lib/store";
+import { useWords } from "../lib/words";
+import type { Key } from "../lib/words";
 import { ChartIcon, CrossIcon, HomeIcon, MoonIcon, PlusIcon, SaveIcon, SearchIcon, SunIcon } from "./Icons";
 import { Mark } from "./Motion";
 import { Bar, ErrorNote } from "./States";
 
-const PLACES: { to: string; label: string; icon: ReactNode }[] = [
-  { to: "/", label: "Home", icon: <HomeIcon /> },
-  { to: "/progress", label: "Progress", icon: <ChartIcon /> },
-  { to: "/saved", label: "Saved", icon: <SaveIcon /> },
-  { to: "/contribute", label: "Contribute", icon: <PlusIcon /> },
+const PLACES: { to: string; label: Key; icon: ReactNode }[] = [
+  { to: "/", label: "shell.home", icon: <HomeIcon /> },
+  { to: "/progress", label: "shell.progress", icon: <ChartIcon /> },
+  { to: "/saved", label: "shell.saved", icon: <SaveIcon /> },
+  { to: "/contribute", label: "shell.contribute", icon: <PlusIcon /> },
 ];
 
 /** Which of the four places an address belongs to. */
@@ -86,12 +88,13 @@ function useTabMarkers(root: RefObject<HTMLElement | null>) {
 }
 
 function Places({ where, at }: { where: "top" | "bottom"; at: number }) {
+  const { t } = useWords();
   return (
-    <nav className={`places places--${where}`} aria-label="Main" style={{ "--at": at } as CSSProperties}>
+    <nav className={`places places--${where}`} aria-label={t("shell.nav")} style={{ "--at": at } as CSSProperties}>
       {PLACES.map((place) => (
         <NavLink key={place.to} to={place.to} end={place.to === "/"} className="places__link">
           {where === "bottom" ? place.icon : null}
-          <span>{place.label}</span>
+          <span>{t(place.label)}</span>
         </NavLink>
       ))}
     </nav>
@@ -102,11 +105,12 @@ function Places({ where, at }: { where: "top" | "bottom"; at: number }) {
 function LanguagePicker() {
   const bank = useBank();
   const lang = useLang();
+  const { t } = useWords();
   const languages = bank.data?.languages ?? [];
   if (languages.length < 2) return null;
   return (
     <label className="langpick">
-      <span className="visually-hidden">Language of the questions</span>
+      <span className="visually-hidden">{t("shell.language")}</span>
       {/* On a narrow phone the box has no room for a language's name, so it shows the code. */}
       <span className="langpick__code" aria-hidden="true">
         {lang}
@@ -125,9 +129,10 @@ function LanguagePicker() {
 /** Light or dark. Until someone chooses, the site follows the device. */
 function ThemeButton() {
   const { theme } = useStore();
+  const { t } = useWords();
   const dark = theme === "dark" || (theme === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   return (
-    <button type="button" className="iconbtn" aria-label={dark ? "Switch to the light theme" : "Switch to the dark theme"} onClick={() => setTheme(dark ? "light" : "dark")}>
+    <button type="button" className="iconbtn" aria-label={t(dark ? "shell.toLight" : "shell.toDark")} onClick={() => setTheme(dark ? "light" : "dark")}>
       {dark ? <SunIcon /> : <MoonIcon />}
     </button>
   );
@@ -138,23 +143,24 @@ export function Shell() {
   const { pathname } = useLocation();
   const scrolled = useScrolled();
   const main = useRef<HTMLElement>(null);
+  const { t, rich } = useWords();
   useTabMarkers(main);
   const at = placeOf(pathname);
   return (
     <div className="shell">
       <a className="skip" href="#main">
-        Skip to content
+        {t("shell.skip")}
       </a>
       <header className="top" data-scrolled={scrolled ? "" : undefined}>
         <div className="container top__row">
-          <Link className="wordmark" to="/" aria-label={`${SITE_NAME}, home`}>
+          <Link className="wordmark" to="/" aria-label={t("shell.wordmark", { site: SITE_NAME })}>
             <Mark />
             <span className="grad">{SITE_NAME}</span>
           </Link>
           <div className="top__side">
             <LanguagePicker />
             <Places where="top" at={at} />
-            <Link className="iconbtn" to="/search" aria-label="Search the questions">
+            <Link className="iconbtn" to="/search" aria-label={t("shell.search")}>
               <SearchIcon />
             </Link>
             <ThemeButton />
@@ -168,10 +174,13 @@ export function Shell() {
         </div>
         <footer className="foot">
           <p>
-            Free and open source under the MIT licence. No ads, no account: your progress stays in this browser.{" "}
-            <a href={REPO} target="_blank" rel="noreferrer">
-              Source on GitHub
-            </a>
+            {rich("shell.foot", undefined, {
+              a: (text) => (
+                <a href={REPO} target="_blank" rel="noreferrer">
+                  {text}
+                </a>
+              ),
+            })}
           </p>
         </footer>
       </main>
@@ -202,10 +211,11 @@ export function FocusBar({
   pips?: Pip[];
   children?: ReactNode;
 }) {
+  const { t } = useWords();
   return (
     <header className="focusbar">
       <div className="container container--read focusbar__row">
-        <Link className="iconbtn" to={back} aria-label="Leave">
+        <Link className="iconbtn" to={back} aria-label={t("shell.leave")}>
           <CrossIcon />
         </Link>
         <h1 className="focusbar__title">{title}</h1>

@@ -13,13 +13,14 @@ export type Counts = Record<string, number>; // language code -> how many
  * `mcq` and `qa` say how many questions a language shows, which is the same in every language:
  * one with no translation yet is shown in English. `own` says how many are in the language's own words.
  */
-export type Topic = { slug: string; name: string; group?: string; mcq: Counts; qa: Counts; own: { mcq: Counts; qa: Counts } };
+export type Topic = { slug: string; name: string; group?: string; mcq: Counts; qa: Counts; own: { mcq: Counts; qa: Counts }; /** Its English name, once `name` is in another language. */ english?: string };
 export type Subject = { slug: string; name: string; tagline: string; topics: Topic[] };
 /** A part of a timed test. Without a subject of its own it draws on the test's subject. */
 export type Section = { label: string; subject?: string; group?: string; count: number };
 export type TestSpec = { slug: string; name: string; subject: string; minutes: number; description: string; sections: Section[] };
 export type Contributor = { name: string; files: number };
-export type Index = { languages: Language[]; subjects: Subject[]; tests: TestSpec[]; contributors: Contributor[] };
+/** `words` says how many of the site's own phrases each language other than English has; none listed means none. */
+export type Index = { languages: Language[]; subjects: Subject[]; tests: TestSpec[]; contributors: Contributor[]; words?: Counts };
 /** mcq: one right option. multi: choose all that apply. tf: true or false. num: type the number. order: put in order. qa: a card. */
 export type Kind = "mcq" | "multi" | "tf" | "num" | "order" | "qa";
 /** In counts and pools there are two sorts: questions the site can mark ("mcq") and cards ("qa"). */
@@ -147,7 +148,7 @@ export function loadTopic(all: Index, lang: string, subject: string, topic: stri
           uid: `${subject}/${topic}/${item.file}#${item.id}`,
           subject,
           topic,
-          topicName: found.name,
+          topicName: found.english ?? found.name,
         })),
       (error) => {
         bundles.delete(key);
@@ -249,6 +250,11 @@ export async function dailySet(all: Index, lang: string, day: string, count = 10
     const marked = bundle.filter((question) => question.kind !== "qa");
     return marked.length ? [marked[Math.floor(picks[at] * marked.length)]] : [];
   });
+}
+
+/** A language's own words for the site's buttons and headings, and its names for subjects, topics and tests. */
+export function loadWords(lang: string): Promise<{ lang: string; phrases: Record<string, string | Record<string, string>>; names: Record<string, string> }> {
+  return fetchJson<{ phrases: Record<string, string | Record<string, string>>; names: Record<string, string> }>(`words/${lang}.json`).then((own) => ({ lang, phrases: own.phrases ?? {}, names: own.names ?? {} }));
 }
 
 /** One line of the search list: [subject, topic, file, id, kind, the start of the wording]. */

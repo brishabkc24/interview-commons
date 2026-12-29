@@ -1,11 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { DependencyList, ReactNode } from "react";
 
-import { loadIndex } from "./bank";
+import { SOURCE, loadIndex, loadWords } from "./bank";
 import type { Index } from "./bank";
 import { SITE_NAME } from "./brand";
 import { directionOf } from "./direction";
 import { useStore } from "./store";
+import { WordsProvider, makeWords } from "./words";
 
 export type Loaded<T> = { data: T | undefined; error: string | undefined; loading: boolean; reload: () => void };
 
@@ -35,9 +36,25 @@ export function useLoad<T>(load: () => Promise<T>, deps: DependencyList): Loaded
 
 const BankContext = createContext<Loaded<Index> | null>(null);
 
+/**
+ * Gives the screens the bank's index and the site's words. When the chosen language has words of
+ * its own they are fetched, and the index then names its subjects, topics and tests in that language.
+ */
 export function BankProvider({ children }: { children: ReactNode }) {
   const loaded = useLoad(loadIndex, []);
-  return <BankContext.Provider value={loaded}>{children}</BankContext.Provider>;
+  const { data, error, loading, reload } = loaded;
+  const { lang } = useStore();
+  const chosen = data?.languages.some((language) => language.code === lang) ? lang : SOURCE;
+  const wanted = chosen !== SOURCE && (data?.words?.[chosen] ?? 0) > 0 ? chosen : "";
+  // A language whose words cannot be fetched is shown in English, as it would be without any.
+  const own = useLoad(() => (wanted ? loadWords(wanted).catch(() => undefined) : Promise.resolve(undefined)), [wanted]);
+  const words = useMemo(() => makeWords(wanted && own.data?.lang === wanted ? own.data : undefined), [wanted, own.data]);
+  const bank = useMemo(() => ({ data: data && words.index(data), error, loading, reload }), [data, error, loading, reload, words]);
+  return (
+    <BankContext.Provider value={bank}>
+      <WordsProvider value={words}>{children}</WordsProvider>
+    </BankContext.Provider>
+  );
 }
 
 export function useBank(): Loaded<Index> {

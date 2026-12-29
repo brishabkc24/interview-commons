@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 
 import type { Loaded } from "../lib/hooks";
+import { useWords } from "../lib/words";
 
 /** The outline a loading screen takes, so what arrives lands where the grey already was. */
 export type Shape = "rows" | "home" | "question" | "tiles" | "result";
@@ -11,8 +12,9 @@ const times = (count: number, name: string) => Array.from({ length: count }, (_,
 
 /** Grey shapes in the outline of what is coming. */
 export function Skeleton({ rows = 4, shape = "rows" }: { rows?: number; shape?: Shape }) {
+  const { t } = useWords();
   return (
-    <div className={`skeleton skeleton--${shape}`} role="status" aria-label="Loading">
+    <div className={`skeleton skeleton--${shape}`} role="status" aria-label={t("shell.loading")}>
       {shape === "home" && (
         <>
           <div className="skeleton__block skeleton__block--hero" />
@@ -45,12 +47,13 @@ export function Skeleton({ rows = 4, shape = "rows" }: { rows?: number; shape?: 
 }
 
 export function ErrorNote({ message, onRetry }: { message: string; onRetry?: () => void }) {
+  const { t } = useWords();
   return (
     <div className="note note--error" role="alert">
       <p>{message}</p>
       {onRetry && (
         <button type="button" className="btn btn--quiet" onClick={onRetry}>
-          Try again
+          {t("shell.retry")}
         </button>
       )}
     </div>

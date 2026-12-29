@@ -160,8 +160,36 @@ A translation is one file too.
 The check on the pull request compares the translation with the English file.
 The website shows a language picker as soon as a second language exists. A
 question with no translation yet is shown in English with a small tag, so a
-language is usable from its first file. The site's buttons and headings are in
-English for now.
+language is usable from its first file. The site's buttons and headings are
+translated separately: see the next section.
+
+## Translate the site's buttons and headings
+
+The site's own words live in small files under [`words/`](words), one folder a
+language and one file a screen. English is the source:
+
+| File | What it holds |
+| --- | --- |
+| `words/en/shell.json` | The top bar, the menu and the foot of the page |
+| `words/en/home.json` | The home page |
+| `words/en/subject.json` | A subject's page |
+| `words/en/common.json` | Counts used on several screens |
+| `words/en/names.json` | The names of subjects, topics and tests |
+
+1. Copy one English file to the same name under your language, for example
+   `words/fr/home.json`. One file to a pull request.
+2. Translate the text on the right of each line. Leave the name on the left
+   as it is.
+3. Keep every `{place}` and every `<b>mark</b>` exactly as written: the site
+   fills them in. `"{n} seen"` may become `"{n} vus"`.
+4. Where English has a wording for `one` and for `other`, give the forms your
+   language has (`one`, `few`, `many`, `other` and so on). `other` is always
+   needed.
+
+A phrase you leave out is shown in English, so a file can be sent in part. The
+check on the pull request compares your file with the English one. More screens
+will move into `words/` over time. `words/en/names.json` is written from
+`questions/catalog.json`, so change a name there and not in that file.
 
 ## Report a wrong question
 

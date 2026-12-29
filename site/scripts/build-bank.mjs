@@ -5,12 +5,13 @@
 //
 // The website has no server: these files are all it reads.
 
-import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const questions = resolve(here, "../../questions");
+const wordsDir = resolve(here, "../../words");
 const out = resolve(here, "../public/bank");
 const json = (file) => JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
 const folders = (dir) => readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
@@ -75,6 +76,26 @@ for (const code of folders(questions)) {
   if (!catalog.languages.some((language) => language.code === code)) console.warn(`not in catalog.json, left out: questions/${code}`);
 }
 
+// The site's own words in each language but English, which is part of the site itself: one file a language,
+// its phrases under "file.key" and its names for subjects, topics and tests from names.json.
+const words = {};
+for (const { code } of catalog.languages) {
+  const dir = join(wordsDir, code);
+  if (code === "en" || !existsSync(dir)) continue;
+  const phrases = {};
+  let names = {};
+  for (const name of readdirSync(dir).filter((file) => file.endsWith(".json")).sort()) {
+    const held = json(join(dir, name));
+    if (name === "names.json") names = held;
+    else for (const [key, phrase] of Object.entries(held)) phrases[`${name.slice(0, -5)}.${key}`] = phrase;
+  }
+  const count = Object.keys(phrases).length + Object.keys(names).length;
+  if (!count) continue;
+  mkdirSync(join(out, "words"), { recursive: true });
+  writeFileSync(join(out, "words", `${code}.json`), JSON.stringify({ phrases, names }));
+  words[code] = count;
+}
+
 const index = {
   languages: catalog.languages,
   subjects: catalog.subjects.map((subject) => ({
@@ -83,6 +104,7 @@ const index = {
   })),
   tests: catalog.tests,
   contributors: [...credit].map(([name, files]) => ({ name, files: files.size })).sort((a, b) => b.files - a.files || a.name.localeCompare(b.name)),
+  words,
 };
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "index.json"), JSON.stringify(index));

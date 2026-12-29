@@ -5,6 +5,7 @@ import { Backdrop } from "./components/Backdrop";
 import { Shell } from "./components/Shell";
 import { Empty } from "./components/States";
 import { BankProvider } from "./lib/hooks";
+import { useWords } from "./lib/words";
 import { Build } from "./pages/Build";
 import { Cards } from "./pages/Cards";
 import { Contribute } from "./pages/Contribute";
@@ -29,9 +30,10 @@ function ScrollToTop() {
 }
 
 function NotFound() {
+  const { t } = useWords();
   return (
-    <Empty title="There is nothing at this address." action={<Link className="btn" to="/">Go home</Link>}>
-      The link may be old, or mistyped.
+    <Empty title={t("shell.nothingHere")} action={<Link className="btn" to="/">{t("shell.goHome")}</Link>}>
+      {t("shell.nothingHereText")}
     </Empty>
   );
 }

@@ -12,15 +12,19 @@ import { Empty, Load } from "../components/States";
 import { Translated } from "../components/Translated";
 import type { Index, Subject, Topic } from "../lib/bank";
 import { SOURCE } from "../lib/bank";
-import { clock, percent, plural } from "../lib/format";
+import { clock, percent } from "../lib/format";
 import { useBank, useLang, useTitle } from "../lib/hooks";
 import { dueCards, setLevel, useStore } from "../lib/store";
+import { useWords } from "../lib/words";
+import type { Key } from "../lib/words";
 import { countOf } from "./Home";
 
 const nth = (index: number) => ({ "--i": index }) as CSSProperties;
-const num = (value: number) => value.toLocaleString("en");
+const LEVELS: Key[] = ["subject.any", "subject.easy", "subject.medium", "subject.hard"];
+const strong = { b: (text: string) => <strong>{text}</strong> };
 
 function Heading({ children, size }: { children: ReactNode; size?: number }) {
+  const { num } = useWords();
   return (
     <h2 className="exam-h2">
       <span>{children}</span>
@@ -32,11 +36,12 @@ function Heading({ children, size }: { children: ReactNode; size?: number }) {
 export function SubjectPage() {
   const { subject: slug } = useParams();
   const bank = useBank();
+  const { t } = useWords();
   return (
     <Load from={bank} shape="tiles" rows={5}>
       {(index) => {
         const subject = index.subjects.find((item) => item.slug === slug);
-        return subject ? <SubjectView index={index} subject={subject} /> : <Empty title="There is no such subject." action={<Link className="btn" to="/">See the subjects</Link>} />;
+        return subject ? <SubjectView index={index} subject={subject} /> : <Empty title={t("subject.none")} action={<Link className="btn" to="/">{t("subject.seeSubjects")}</Link>} />;
       }}
     </Load>
   );
@@ -50,6 +55,7 @@ const go = (
 
 /** The topic buttons under "Pick a topic". With `seenBy` each shows seen / total, and a topic seen in full gets a tick. */
 function TopicChips({ topics, to, kind, lang, seenBy }: { topics: Topic[]; to: (topic: Topic) => string; kind: "mcq" | "qa"; lang: string; seenBy?: Map<string, [number, number]> }) {
+  const { t, num } = useWords();
   return (
     <ul>
       {topics.map((topic, index) => {
@@ -63,15 +69,15 @@ function TopicChips({ topics, to, kind, lang, seenBy }: { topics: Topic[]; to: (
             <Link className="btn btn--quiet btn--small" to={to(topic)}>
               {topic.name}
               {own > 0 && (
-                <span className="langtag langtag--own" title={`${num(own)} of ${num(total)} translated`}>
+                <span className="langtag langtag--own" title={t("subject.translatedTitle", { own, all: total })}>
                   {lang}
-                  <span className="visually-hidden">: {num(own)} translated</span>
+                  <span className="visually-hidden">: {t("subject.translatedHidden", { own })}</span>
                 </span>
               )}
               <span className={done ? "topics__n topics__n--done" : "topics__n"}>
                 {done && <CheckIcon />}
                 {seen === null ? num(total) : `${num(seen)} / ${num(total)}`}
-                {done && <span className="visually-hidden">, finished</span>}
+                {done && <span className="visually-hidden">, {t("subject.finished")}</span>}
               </span>
             </Link>
           </li>
@@ -83,6 +89,7 @@ function TopicChips({ topics, to, kind, lang, seenBy }: { topics: Topic[]; to: (
 
 function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
   const lang = useLang();
+  const { t, rich, group: groupName } = useWords();
   const { last, attempt, level, cards: rated } = useStore();
   const due = dueCards(rated, subject.slug).length;
   useTitle(subject.name);
@@ -126,8 +133,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
         {total > 0 && (
           <div className="exam-progress exam-progress--in">
             <p className="exam-progress__text">
-              <strong>{num(seenAll)}</strong> of {plural(total, "question")} seen
-              {seenAll > 0 && <span className="exam-progress__right"> · {percent(rightAll, seenAll)} right</span>}
+              {rich("subject.seen", { seen: seenAll, n: total }, strong)}
+              {seenAll > 0 && <span className="exam-progress__right"> · {t("subject.right", { share: percent(rightAll, seenAll) })}</span>}
             </p>
             <span className="exam-progress__bar">
               <span className="exam-progress__fill" style={{ "--share": Math.max(seenAll / total, seenAll ? 0.012 : 0) } as CSSProperties} />
@@ -140,16 +147,16 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
 
       {running && (
         <section className="opens">
-          <Heading>A test is running</Heading>
+          <Heading>{t("subject.running")}</Heading>
           <ul className="rows">
             <li>
               <Link className="row row--lead" to="/attempt">
                 <span className="row__lead row__icon row__icon--live">
                   <ClockIcon />
                 </span>
-                <span className="row__title row__title--small">{running.name ?? "Timed test"}</span>
-                <span className="row__text">The clock has not stopped. Carry on where you were.</span>
-                <span className="row__side exam-left">{clock((running.endsAt - Date.now()) / 1000)} left</span>
+                <span className="row__title row__title--small">{running.name ?? t("subject.timedTest")}</span>
+                <span className="row__text">{t("subject.runningText")}</span>
+                <span className="row__side exam-left">{t("subject.left", { time: clock((running.endsAt - Date.now()) / 1000) })}</span>
               </Link>
             </li>
           </ul>
@@ -158,14 +165,14 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
 
       {practice.length > 0 && (
         <section className="opens">
-          <Heading size={practice.length}>Practise by topic</Heading>
-          <p>Ten questions at a time. New ones come first, then the ones you got wrong.</p>
+          <Heading size={practice.length}>{t("subject.practise")}</Heading>
+          <p>{t("subject.practiseText")}</p>
           <div className="levelrow">
-            <span id="level-label">Difficulty</span>
+            <span id="level-label">{t("subject.difficulty")}</span>
             <div className="seg" role="group" aria-labelledby="level-label">
-              {["Any", "Easy", "Medium", "Hard"].map((name, key) => (
+              {LEVELS.map((name, key) => (
                 <button key={name} type="button" aria-pressed={level === key} onClick={() => setLevel(key)}>
-                  {name}
+                  {t(name)}
                 </button>
               ))}
             </div>
@@ -178,10 +185,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
                     <path d="M3 6h3.500c4 0 5 10 9 10H19M3 16h3.500c1.300 0 2.300-1 3.200-2.400M19 6h-3.500c-1.300 0-2.300 1-3.200 2.400M16.500 3.500 19 6l-2.500 2.500M16.500 13.500 19 16l-2.500 2.500" />
                   </svg>
                 </span>
-                <span className="row__title row__title--small">All topics, mixed</span>
-                <span className="row__text">
-                  {plural(total, "question")} from {plural(practice.length, "topic")}
-                </span>
+                <span className="row__title row__title--small">{t("subject.mixed")}</span>
+                <span className="row__text">{t("subject.mixedText", { questions: t("common.questions", { n: total }), topics: t("common.topics", { n: practice.length }) })}</span>
                 <span className="row__side">{go}</span>
               </Link>
             </li>
@@ -191,8 +196,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
                   <span className="row__lead row__icon">
                     <SheetIcon />
                   </span>
-                  <span className="row__title row__title--small">My mistakes</span>
-                  <span className="row__text">{plural(wrong, "question")} to put right</span>
+                  <span className="row__title row__title--small">{t("subject.mistakes")}</span>
+                  <span className="row__text">{t("subject.mistakesText", { n: wrong })}</span>
                   <span className="row__side">{go}</span>
                 </Link>
               </li>
@@ -209,15 +214,13 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
                         <small>{percent(seen, size)}</small>
                       </Ring>
                     </span>
-                    <span className="row__title row__title--small">{group || "Every topic"}</span>
-                    <span className="row__text exam-subject__meta">
-                      <strong>{num(seen)}</strong> of {num(size)} seen · {plural(topics.length, "topic")}
-                    </span>
+                    <span className="row__title row__title--small">{group ? groupName(group) : t("subject.everyTopic")}</span>
+                    <span className="row__text exam-subject__meta">{rich("subject.groupSeen", { seen, all: size, topics: t("common.topics", { n: topics.length }) }, strong)}</span>
                     <span className="row__side">{go}</span>
                   </Link>
                   <details className="topics" open={groups.length === 1}>
                     <summary>
-                      <span>Pick a topic</span>
+                      <span>{t("subject.pick")}</span>
                       <svg className="topics__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                         <path d="m4 6 4 4 4-4" />
                       </svg>
@@ -233,8 +236,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
 
       {cards.length > 0 && (
         <section className="opens">
-          <Heading size={cards.length}>Interview cards</Heading>
-          <p>A question an interviewer might ask, then a model answer to compare with your own.</p>
+          <Heading size={cards.length}>{t("subject.cards")}</Heading>
+          <p>{t("subject.cardsText")}</p>
           <ul className="rows">
             {due > 0 && (
               <li>
@@ -242,8 +245,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
                   <span className="row__lead row__icon row__icon--live">
                     <ClockIcon />
                   </span>
-                  <span className="row__title row__title--small">Due for review</span>
-                  <span className="row__text">{plural(due, "card")} you rated earlier, ready for another look</span>
+                  <span className="row__title row__title--small">{t("subject.due")}</span>
+                  <span className="row__text">{t("subject.dueText", { n: due })}</span>
                   <span className="row__side">{go}</span>
                 </Link>
               </li>
@@ -253,13 +256,13 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
                 <span className="row__lead row__icon">
                   <SheetIcon />
                 </span>
-                <span className="row__title row__title--small">All topics, mixed</span>
-                <span className="row__text">{plural(countOf(subject, "qa", lang), "card")}</span>
+                <span className="row__title row__title--small">{t("subject.mixed")}</span>
+                <span className="row__text">{t("common.cards", { n: countOf(subject, "qa", lang) })}</span>
                 <span className="row__side">{go}</span>
               </Link>
               <details className="topics">
                 <summary>
-                  <span>Pick a topic</span>
+                  <span>{t("subject.pick")}</span>
                   <svg className="topics__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
                     <path d="m4 6 4 4 4-4" />
                   </svg>
@@ -273,8 +276,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
 
       {tests.length > 0 && (
         <section className="opens">
-          <Heading size={tests.length}>Timed tests</Heading>
-          <p>Against the clock, with nothing shown until you hand in.</p>
+          <Heading size={tests.length}>{t("subject.tests")}</Heading>
+          <p>{t("subject.testsText")}</p>
           <ul className="rows">
             {tests.map((test) => (
               <li key={test.slug}>
@@ -285,8 +288,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
                   <span className="row__title row__title--small">{test.name}</span>
                   <span className="row__text exam-test">
                     <span className="exam-chips">
-                      <span className="exam-chip">{plural(test.sections.reduce((sum, section) => sum + section.count, 0), "question")}</span>
-                      <span className="exam-chip">{plural(test.minutes, "minute")}</span>
+                      <span className="exam-chip">{t("common.questions", { n: test.sections.reduce((sum, section) => sum + section.count, 0) })}</span>
+                      <span className="exam-chip">{t("common.minutes", { n: test.minutes })}</span>
                     </span>
                     <span className="exam-test__about">{test.description}</span>
                   </span>
@@ -298,7 +301,7 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
         </section>
       )}
 
-      {!practice.length && !cards.length && <Empty title="No questions here in this language yet.">Pick another language at the top, or help translate this subject.</Empty>}
+      {!practice.length && !cards.length && <Empty title={t("subject.empty")}>{t("subject.emptyText")}</Empty>}
     </div>
   );
 }

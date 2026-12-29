@@ -1,0 +1,20 @@
+{
+  "skip": "Skip to content",
+  "wordmark": "{site}, home",
+  "nav": "Main",
+  "home": "Home",
+  "progress": "Progress",
+  "saved": "Saved",
+  "contribute": "Contribute",
+  "language": "Language of the questions",
+  "search": "Search the questions",
+  "toLight": "Switch to the light theme",
+  "toDark": "Switch to the dark theme",
+  "foot": "Free and open source under the MIT licence. No ads, no account: your progress stays in this browser. <a>Source on GitHub</a>",
+  "leave": "Leave",
+  "loading": "Loading",
+  "retry": "Try again",
+  "nothingHere": "There is nothing at this address.",
+  "nothingHereText": "The link may be old, or mistyped.",
+  "goHome": "Go home"
+}

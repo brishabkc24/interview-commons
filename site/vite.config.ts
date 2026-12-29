@@ -6,6 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   base: "./",
   plugins: [react()],
-  server: { host: "127.0.0.1", port: 5193, strictPort: true },
+  // The site's English words live beside the questions, one folder up.
+  server: { host: "127.0.0.1", port: 5193, strictPort: true, fs: { allow: [".."] } },
   preview: { host: "127.0.0.1", port: 4193, strictPort: true },
 });

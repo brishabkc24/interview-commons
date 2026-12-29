@@ -14,9 +14,10 @@ import { Translated } from "../components/Translated";
 import type { Subject } from "../lib/bank";
 import { subjectOf } from "../lib/bank";
 import { REPO } from "../lib/brand";
-import { dayKey, plural } from "../lib/format";
+import { dayKey } from "../lib/format";
 import { useBank, useLang, useTitle } from "../lib/hooks";
 import { dueCards, streakOf, useStore } from "../lib/store";
+import { useWords } from "../lib/words";
 
 const nth = (index: number) => ({ "--i": index }) as CSSProperties;
 export const countOf = (subject: Subject, kind: "mcq" | "qa", lang: string) => subject.topics.reduce((sum, topic) => sum + (topic[kind][lang] ?? 0), 0);
@@ -24,6 +25,7 @@ export const countOf = (subject: Subject, kind: "mcq" | "qa", lang: string) => s
 /** What to do today: the daily challenge, the cards due for review, a mock round, and a test of your own. */
 function Today({ mock }: { mock: boolean }) {
   const { daily, days, cards, attempt } = useStore();
+  const { t } = useWords();
   const done = daily[dayKey()];
   const { streak, today } = streakOf(days);
   const due = dueCards(cards).length;
@@ -37,20 +39,20 @@ function Today({ mock }: { mock: boolean }) {
             <span className="streak">
               <Flame lit={today} />
               <b>{streak}</b>
-              <span className="streak__words"> day{streak === 1 ? "" : "s"}</span>
+              <span className="streak__words"> {t("home.streak", { n: streak })}</span>
             </span>
           )}
         </span>
-        <span className="todaycard__title">Today's challenge</span>
-        <span className="todaycard__text">{done ? `Done: ${done[0]} of ${done[1]} right. A new one comes tomorrow.` : "Ten questions from across the bank, the same for everyone today."}</span>
+        <span className="todaycard__title">{t("home.today")}</span>
+        <span className="todaycard__text">{done ? t("home.todayDone", { right: done[0], all: done[1] }) : t("home.todayText")}</span>
       </Link>
       {running ? (
         <Link className="todaycard" to="/attempt">
           <span className="todaycard__top">
             <ClockIcon />
           </span>
-          <span className="todaycard__title">A test is running</span>
-          <span className="todaycard__text">{running.name ?? "Your test"}: the clock has not stopped. Carry on.</span>
+          <span className="todaycard__title">{t("home.running")}</span>
+          <span className="todaycard__text">{t("home.runningText", { name: running.name ?? t("home.yourTest") })}</span>
         </Link>
       ) : (
         mock && (
@@ -58,8 +60,8 @@ function Today({ mock }: { mock: boolean }) {
             <span className="todaycard__top">
               <ClockIcon />
             </span>
-            <span className="todaycard__title">Full mock round</span>
-            <span className="todaycard__text">Aptitude, programming, data structures and SQL in one timed paper.</span>
+            <span className="todaycard__title">{t("home.mock")}</span>
+            <span className="todaycard__text">{t("home.mockText")}</span>
           </Link>
         )
       )}
@@ -67,16 +69,16 @@ function Today({ mock }: { mock: boolean }) {
         <span className="todaycard__top">
           <SheetIcon />
         </span>
-        <span className="todaycard__title">Build a test</span>
-        <span className="todaycard__text">Pick the subjects, the length and the difficulty.</span>
+        <span className="todaycard__title">{t("home.build")}</span>
+        <span className="todaycard__text">{t("home.buildText")}</span>
       </Link>
       {due > 0 && (
         <Link className="todaycard" to="/saved?tab=due">
           <span className="todaycard__top">
             <SaveIcon />
           </span>
-          <span className="todaycard__title">{plural(due, "card")} due</span>
-          <span className="todaycard__text">Cards you rated earlier are ready for another look.</span>
+          <span className="todaycard__title">{t("home.due", { n: due })}</span>
+          <span className="todaycard__text">{t("home.dueText")}</span>
         </Link>
       )}
     </div>
@@ -85,6 +87,7 @@ function Today({ mock }: { mock: boolean }) {
 
 function HomeSearch() {
   const navigate = useNavigate();
+  const { t } = useWords();
   const [query, setQuery] = useState("");
   return (
     <form
@@ -96,11 +99,11 @@ function HomeSearch() {
       }}
     >
       <label className="visually-hidden" htmlFor="home-search">
-        Search the questions
+        {t("shell.search")}
       </label>
-      <input id="home-search" className="input" type="search" placeholder="Search the questions" value={query} onChange={(event) => setQuery(event.target.value)} />
+      <input id="home-search" className="input" type="search" placeholder={t("shell.search")} value={query} onChange={(event) => setQuery(event.target.value)} />
       <button type="submit" className="btn btn--quiet">
-        Search
+        {t("home.searchButton")}
       </button>
     </form>
   );
@@ -111,12 +114,14 @@ export function Home() {
   const lang = useLang();
   const { last } = useStore();
   const glow = usePointerGlow<HTMLDivElement>();
+  const { t, rich } = useWords();
+  const bold = { b: (text: string) => <b>{text}</b> };
   useTitle("");
   return (
     <Load from={bank} shape="home">
       {({ subjects, tests }) => {
         const listed = subjects.filter((subject) => countOf(subject, "mcq", lang) + countOf(subject, "qa", lang) > 0);
-        if (!listed.length) return <Empty title="No questions in this language yet.">Pick another language at the top, or help translate.</Empty>;
+        if (!listed.length) return <Empty title={t("home.empty")}>{t("home.emptyText")}</Empty>;
         const questions = listed.reduce((sum, subject) => sum + countOf(subject, "mcq", lang), 0);
         const cards = listed.reduce((sum, subject) => sum + countOf(subject, "qa", lang), 0);
         const seen = new Map<string, number>();
@@ -130,27 +135,27 @@ export function Home() {
               <span className="hero__grid" aria-hidden="true" />
               <div className="hero__text">
                 <h1>
-                  <Words text="Practise for tech interviews and aptitude tests" accent={2} />
+                  <Words text={t("home.title")} accent={2} />
                 </h1>
-                <p className="lead">Free and open source. No ads, no account, and every answer comes with its working.</p>
+                <p className="lead">{t("home.lead")}</p>
                 <ul className="hero__facts">
                   <li>
                     <strong>
                       <CountUp value={questions} ms={1600} />
                     </strong>
-                    <span>{questions === 1 ? "question" : "questions"}</span>
+                    <span>{t("home.factQuestions", { n: questions })}</span>
                   </li>
                   <li>
                     <strong>
                       <CountUp value={cards} ms={1300} />
                     </strong>
-                    <span>{cards === 1 ? "interview card" : "interview cards"}</span>
+                    <span>{t("home.factCards", { n: cards })}</span>
                   </li>
                   <li>
                     <strong>
                       <CountUp value={listed.length} />
                     </strong>
-                    <span>{listed.length === 1 ? "subject" : "subjects"}</span>
+                    <span>{t("home.factSubjects", { n: listed.length })}</span>
                   </li>
                 </ul>
               </div>
@@ -179,24 +184,16 @@ export function Home() {
                     <Link className="examcard" data-glow to={`/subject/${subject.slug}`}>
                       <span className="examcard__top">
                         <SubjectGlyph subject={subject.slug} />
-                        {done > 0 && <span className="tag">{done.toLocaleString("en")} seen</span>}
+                        {done > 0 && <span className="tag">{t("home.seen", { n: done })}</span>}
                       </span>
                       <span className="examcard__title">{subject.name}</span>
                       <span className="examcard__text">{subject.tagline}</span>
                       <span className="examcard__facts">
-                        {mcq > 0 && (
-                          <span>
-                            <b>{mcq.toLocaleString("en")}</b> questions
-                          </span>
-                        )}
-                        {qa > 0 && (
-                          <span>
-                            <b>{qa.toLocaleString("en")}</b> cards
-                          </span>
-                        )}
+                        {mcq > 0 && <span>{rich("home.subjectQuestions", { n: mcq }, bold)}</span>}
+                        {qa > 0 && <span>{rich("home.subjectCards", { n: qa }, bold)}</span>}
                       </span>
                       <span className="examcard__foot">
-                        <span>{plural(subject.topics.filter((topic) => (topic.mcq[lang] ?? 0) + (topic.qa[lang] ?? 0) > 0).length, "topic")}</span>
+                        <span>{t("common.topics", { n: subject.topics.filter((topic) => (topic.mcq[lang] ?? 0) + (topic.qa[lang] ?? 0) > 0).length })}</span>
                         <span className="examcard__go">
                           <GoIcon />
                         </span>
@@ -207,21 +204,18 @@ export function Home() {
               })}
             </ul>
             <section className="opens pitch">
-              <h2>Built in the open</h2>
-              <p>
-                Every question is a few lines in a small file anyone can read, fix or translate. If you know a topic, ten questions of your own make a
-                complete contribution.
-              </p>
+              <h2>{t("home.open")}</h2>
+              <p>{t("home.openText")}</p>
               <div className="head__actions">
                 <Link className="btn" to="/write">
-                  Write ten questions
+                  {t("home.write")}
                   <GoIcon />
                 </Link>
                 <Link className="linkbtn" to="/contribute">
-                  Other ways to help
+                  {t("home.otherWays")}
                 </Link>
                 <a className="linkbtn" href={REPO} target="_blank" rel="noreferrer">
-                  See the source
+                  {t("home.source")}
                 </a>
               </div>
             </section>

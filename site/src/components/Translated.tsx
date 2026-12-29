@@ -7,12 +7,14 @@ import type { Topic } from "../lib/bank";
 import { SOURCE } from "../lib/bank";
 import { GUIDE } from "../lib/brand";
 import { useBank, useLang } from "../lib/hooks";
+import { useWords } from "../lib/words";
 
 /** How many of these topics' questions and cards are in a language's own words. */
 export const ownCount = (topics: Topic[], lang: string) => topics.reduce((sum, topic) => sum + (topic.own.mcq[lang] ?? 0) + (topic.own.qa[lang] ?? 0), 0);
 
 export function Translated({ topics }: { topics: Topic[] }) {
   const lang = useLang();
+  const { t, rich } = useWords();
   const languages = useBank().data?.languages ?? [];
   if (lang === SOURCE) return null;
   const name = languages.find((language) => language.code === lang)?.name ?? lang;
@@ -20,12 +22,9 @@ export function Translated({ topics }: { topics: Topic[] }) {
   const all = topics.reduce((sum, topic) => sum + (topic.mcq[lang] ?? 0) + (topic.qa[lang] ?? 0), 0);
   return (
     <p className="translated">
-      <span>
-        <strong>{own.toLocaleString("en")}</strong> of {all.toLocaleString("en")} questions and cards {own === 1 ? "is" : "are"} in {name} so far. The rest are shown in
-        English.
-      </span>{" "}
+      <span>{rich("common.translated", { n: own, all, language: name }, { b: (text) => <strong>{text}</strong> })}</span>{" "}
       <a href={`${GUIDE}#translate-a-file`} target="_blank" rel="noreferrer">
-        Help translate
+        {t("common.helpTranslate")}
       </a>
     </p>
   );

@@ -6,7 +6,10 @@
  */
 
 import { Fragment, useEffect, useId, useRef, useState } from "react";
+
 import type { CSSProperties, ReactNode } from "react";
+
+import { useWords } from "../lib/words";
 
 export function lessMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,6 +80,7 @@ export function Words({ text, accent = 0 }: { text: string; accent?: number }) {
 /** A number that counts up to its value when it first appears. */
 export function CountUp({ value, decimals = 0, ms = 1000 }: { value: number; decimals?: number; ms?: number }) {
   const [shown, setShown] = useState(() => (lessMotion() ? value : 0));
+  const { locale } = useWords();
   useEffect(() => {
     if (lessMotion()) {
       setShown(value);
@@ -98,7 +102,7 @@ export function CountUp({ value, decimals = 0, ms = 1000 }: { value: number; dec
     };
   }, [value, ms]);
   // Thousands are set apart, so a long figure reads at a glance.
-  return <>{Number(shown.toFixed(decimals)).toLocaleString("en", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</>;
+  return <>{Number(shown.toFixed(decimals)).toLocaleString(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}</>;
 }
 
 /** Counts up the number a piece of text starts with ("72%", "12.5"); any other text is shown as it is. */

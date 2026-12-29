@@ -1,0 +1,11 @@
+{
+  "questions": { "one": "{n} question", "other": "{n} questions" },
+  "cards": { "one": "{n} card", "other": "{n} cards" },
+  "topics": { "one": "{n} topic", "other": "{n} topics" },
+  "minutes": { "one": "{n} minute", "other": "{n} minutes" },
+  "translated": {
+    "one": "<b>{n}</b> of {all} questions and cards is in {language} so far. The rest are shown in English.",
+    "other": "<b>{n}</b> of {all} questions and cards are in {language} so far. The rest are shown in English."
+  },
+  "helpTranslate": "Help translate"
+}

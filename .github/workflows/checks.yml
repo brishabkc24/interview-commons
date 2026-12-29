@@ -50,6 +50,8 @@ jobs:
         run: node --experimental-strip-types site/scripts/check-direction.mjs
       - name: A language shows English where it has no translation yet
         run: node --experimental-strip-types site/scripts/check-overlay.mjs
+      - name: The site's own words match the English ones
+        run: node --experimental-strip-types site/scripts/check-words.mjs
       - name: Every counted drawing is recounted
         run: python tools/check_figures.py
       - name: The checks themselves are tested
