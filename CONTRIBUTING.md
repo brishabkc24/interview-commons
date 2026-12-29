@@ -158,8 +158,10 @@ A translation is one file too.
    `{ "code": "es", "name": "Español" }`.
 
 The check on the pull request compares the translation with the English file.
-The website shows a language picker as soon as a second language exists. Its
-buttons and headings are in English for now.
+The website shows a language picker as soon as a second language exists. A
+question with no translation yet is shown in English with a small tag, so a
+language is usable from its first file. The site's buttons and headings are in
+English for now.
 
 ## Report a wrong question
 

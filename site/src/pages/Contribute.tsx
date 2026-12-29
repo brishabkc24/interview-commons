@@ -8,10 +8,9 @@ import { Link } from "react-router-dom";
 
 import { GoIcon } from "../components/Motion";
 import { Load } from "../components/States";
-import { REPO } from "../lib/brand";
+import { GUIDE, REPO } from "../lib/brand";
 import { useBank, useTitle } from "../lib/hooks";
 
-const GUIDE = `${REPO}/blob/main/CONTRIBUTING.md`;
 
 export function Contribute() {
   const bank = useBank();

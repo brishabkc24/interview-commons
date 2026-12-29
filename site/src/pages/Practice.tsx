@@ -45,8 +45,8 @@ export function Practice() {
     const pool = await loadPool(index, lang, { subject, topic, group, level: level || undefined }, "mcq");
     // A topic with too few questions at the chosen difficulty is filled up from the other levels.
     const rest = pool.length < SET_SIZE && level ? await loadPool(index, lang, { subject, topic, group }, "mcq") : [];
-    const set = nextSet(pool, last, SET_SIZE);
-    return [...set, ...nextSet(rest.filter((question) => !set.includes(question)), last, SET_SIZE - set.length)];
+    const set = nextSet(pool, last, SET_SIZE, lang);
+    return [...set, ...nextSet(rest.filter((question) => !set.includes(question)), last, SET_SIZE - set.length, lang)];
   }, [index, lang, subject, topic, group, mistakes, round]);
 
   const found = index?.subjects.find((item) => item.slug === subject);

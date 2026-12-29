@@ -16,6 +16,13 @@
 /* Under 360px the picker leaves no room for the site's name, so the mark stands alone. */
 @media (max-width: 22.4rem) { .top__row:has(.langpick) .wordmark .grad { display: none; } }
 
+/* A question shown in English because it has no translation yet, and the line that says how much is translated. */
+.langtag { display: inline-flex; align-items: center; flex-shrink: 0; min-height: 22px; padding: 0 var(--space-xs); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); color: var(--color-muted); font-size: var(--text-xs); font-weight: 700; line-height: 1; white-space: nowrap; }
+.langtag--own { min-height: 18px; padding: 0 6px; border-color: color-mix(in oklab, var(--tone-a) 45%, var(--color-card)); color: var(--tone-a); letter-spacing: 0.04em; text-transform: uppercase; }
+.translated { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-sm); max-width: none; margin-top: var(--space-lg); padding: var(--space-sm) var(--space-md); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-card); color: var(--color-muted); font-size: var(--text-sm); }
+.translated strong { color: var(--color-ink); }
+.translated a { font-weight: 700; white-space: nowrap; }
+
 .foot { margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
 .foot p { max-width: none; }
 

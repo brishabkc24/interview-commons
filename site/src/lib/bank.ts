@@ -4,9 +4,16 @@
  * questions for each topic, fetched when it is first wanted and kept.
  */
 
+import { SOURCE, overlay, overlayFound } from "./overlay";
+
+export { SOURCE };
 export type Language = { code: string; name: string; rtl?: boolean };
 export type Counts = Record<string, number>; // language code -> how many
-export type Topic = { slug: string; name: string; group?: string; mcq: Counts; qa: Counts };
+/**
+ * `mcq` and `qa` say how many questions a language shows, which is the same in every language:
+ * one with no translation yet is shown in English. `own` says how many are in the language's own words.
+ */
+export type Topic = { slug: string; name: string; group?: string; mcq: Counts; qa: Counts; own: { mcq: Counts; qa: Counts } };
 export type Subject = { slug: string; name: string; tagline: string; topics: Topic[] };
 /** A part of a timed test. Without a subject of its own it draws on the test's subject. */
 export type Section = { label: string; subject?: string; group?: string; count: number };
@@ -24,6 +31,8 @@ export type Given = number | number[] | boolean | string;
 export type Question = {
   /** Where the question lives, the same in every language: "aptitude/percentages/03#7". */
   uid: string;
+  /** The language its words are in: the one asked for, or English where it has no translation yet. */
+  lang: string;
   subject: string;
   topic: string;
   topicName: string;
@@ -89,9 +98,24 @@ async function fetchJson<T>(path: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+/** The index as the files give it: each topic counted by the language its files are written in. */
+type RawIndex = Omit<Index, "subjects"> & { subjects: (Omit<Subject, "topics"> & { topics: Omit<Topic, "own">[] })[] };
+
+/** Gives every language the full count of each topic, and keeps what is really in each as `own`. */
+export function withFallback(raw: RawIndex): Index {
+  const spread = (counts: Counts): Counts => Object.fromEntries(raw.languages.map(({ code }) => [code, counts[SOURCE] ?? 0]));
+  return {
+    ...raw,
+    subjects: raw.subjects.map((subject) => ({
+      ...subject,
+      topics: subject.topics.map((topic) => ({ ...topic, own: { mcq: topic.mcq, qa: topic.qa }, mcq: spread(topic.mcq), qa: spread(topic.qa) })),
+    })),
+  };
+}
+
 let index: Promise<Index> | undefined;
 export function loadIndex(): Promise<Index> {
-  index ??= fetchJson<Index>("index.json").catch((error) => {
+  index ??= fetchJson<RawIndex>("index.json").then(withFallback, (error) => {
     index = undefined; // so "Try again" really tries again
     throw error;
   });
@@ -100,16 +124,23 @@ export function loadIndex(): Promise<Index> {
 
 const bundles = new Map<string, Promise<Question[]>>();
 
-/** Every question of one topic in one language. A topic with nothing in that language gives an empty list. */
+type Stored = Omit<Question, "uid" | "lang" | "subject" | "topic" | "topicName">;
+
+/**
+ * Every question of one topic as one language shows it: in that language where it is translated,
+ * in English where it is not. A topic the bank does not hold gives an empty list.
+ */
 export function loadTopic(all: Index, lang: string, subject: string, topic: string): Promise<Question[]> {
   const key = `${lang}/${subject}/${topic}`;
   let bundle = bundles.get(key);
   if (!bundle) {
     const found = all.subjects.find((item) => item.slug === subject)?.topics.find((item) => item.slug === topic);
     if (!found || !((found.mcq[lang] ?? 0) + (found.qa[lang] ?? 0))) return Promise.resolve([]);
-    bundle = fetchJson<Omit<Question, "uid" | "subject" | "topic" | "topicName">[]>(`${key}.json`).then(
-      (items) =>
-        items.map((item) => ({
+    const stored = (code: string) => fetchJson<Stored[]>(`${code}/${subject}/${topic}.json`);
+    const translated = lang !== SOURCE && (found.own.mcq[lang] ?? 0) + (found.own.qa[lang] ?? 0) > 0;
+    bundle = Promise.all([stored(SOURCE), translated ? stored(lang) : []]).then(
+      ([base, own]) =>
+        overlay(base, own, lang).map((item) => ({
           ...item,
           options: item.options ?? [],
           answer: item.answer ?? null,
@@ -225,13 +256,19 @@ export type Found = [string, string, string, number, Kind, string];
 
 let search: Promise<Found[]> | undefined;
 let searchLang = "";
+/** The search list as one language shows it: its own wording where a question is translated, English for the rest. */
 export function loadSearch(lang: string): Promise<Found[]> {
   if (!search || searchLang !== lang) {
     searchLang = lang;
-    search = fetchJson<Found[]>(`${lang}/search.json`).catch((error) => {
-      search = undefined;
-      throw error;
-    });
+    // A language with no file yet has no list of its own; that is not an error.
+    const own = lang === SOURCE ? [] : fetchJson<Found[]>(`${lang}/search.json`).catch(() => []);
+    search = Promise.all([fetchJson<Found[]>(`${SOURCE}/search.json`), own]).then(
+      ([base, mine]) => overlayFound(base, mine),
+      (error) => {
+        search = undefined;
+        throw error;
+      },
+    );
   }
   return search;
 }
@@ -239,9 +276,11 @@ export function loadSearch(lang: string): Promise<Found[]> {
 /**
  * The next set to work on: questions never seen come first, then the ones last answered wrong,
  * then the rest, each group in a fresh order. `last` says how each question went the last time.
+ * Within a group, questions in the language `prefer` come before the ones shown in English.
  */
-export function nextSet(pool: Question[], last: Record<string, 0 | 1>, count: number): Question[] {
-  const rank = (question: Question) => (last[question.uid] === undefined ? 0 : last[question.uid] === 0 ? 1 : 2);
+export function nextSet(pool: Question[], last: Record<string, 0 | 1>, count: number, prefer?: string): Question[] {
+  const seen = (question: Question) => (last[question.uid] === undefined ? 0 : last[question.uid] === 0 ? 1 : 2);
+  const rank = (question: Question) => seen(question) * 2 + (prefer && question.lang !== prefer ? 1 : 0);
   return shuffled(pool)
     .sort((a, b) => rank(a) - rank(b))
     .slice(0, count);

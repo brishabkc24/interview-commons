@@ -12,10 +12,10 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 
-import { useDir } from "../lib/hooks";
+import { useDir, useForeign } from "../lib/hooks";
 import { isGiven, isRight } from "../lib/bank";
 import type { Given, Question } from "../lib/bank";
-import { REPO } from "../lib/brand";
+import { GUIDE, REPO } from "../lib/brand";
 import { LETTERS } from "../lib/format";
 import { toggleSaved, useStore } from "../lib/store";
 import { CheckIcon, CrossIcon, FlagIcon, SaveIcon } from "./Icons";
@@ -67,7 +67,10 @@ function Cross() {
 
 export function QuestionBlock({ question, order, given, reveal = false, onGive, live = false, number, label, tools, lang, children }: Props) {
   const kind = question.kind;
-  const dir = useDir();
+  const chosenDir = useDir();
+  // A question with no translation yet is shown in English, and says so.
+  const foreign = useForeign(question);
+  const dir = foreign ? foreign.dir : chosenDir;
   // In practice the kinds that take more than one tap are worked on here, then handed over with "Check".
   const [draft, setDraft] = useState<Given | null>(kind === "order" ? order : null);
   const drafted = !live && (kind === "multi" || kind === "num" || kind === "order");
@@ -212,7 +215,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
 
   const ready = kind === "num" ? typeof draft === "string" && draft.trim() !== "" : kind === "multi" ? Array.isArray(draft) && draft.length > 0 : true;
   return (
-    <article className="question" dir={dir}>
+    <article className="question" dir={dir} lang={question.lang}>
       <div className="question__head">
         <div className="question__label">
           {number !== undefined && (
@@ -221,6 +224,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
             </h2>
           )}
           {label && <small className="muted">{label}</small>}
+          {foreign && <LanguageTag name={foreign.name} chosen={foreign.chosen} />}
         </div>
         {tools}
       </div>
@@ -239,6 +243,16 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
       {children}
       {reveal && <Source question={question} lang={lang} />}
     </article>
+  );
+}
+
+/** Marks a question that is shown in English because it has no translation yet. */
+export function LanguageTag({ name, chosen }: { name: string; chosen: string }) {
+  return (
+    <span className="langtag" lang="en" title={`Not in ${chosen} yet`}>
+      {name}
+      <span className="visually-hidden">: not in {chosen} yet</span>
+    </span>
   );
 }
 
@@ -270,8 +284,9 @@ export function SaveButton({ uid }: { uid: string }) {
  * every question is a few lines in a file anyone can read, and a mistake is
  * reported on the project's issue list with the question already named.
  */
-export function Source({ question, lang = "en" }: { question: Question; lang?: string }) {
-  const file = `questions/${lang}/${question.subject}/${question.topic}/${question.file}.json`;
+export function Source({ question }: { question: Question; lang?: string }) {
+  const foreign = useForeign(question);
+  const file = `questions/${question.lang}/${question.subject}/${question.topic}/${question.file}.json`;
   const report = new URLSearchParams({ template: "wrong-question.yml", title: `Wrong question: ${question.uid}`, question: question.uid });
   return (
     <p className="source">
@@ -285,6 +300,11 @@ export function Source({ question, lang = "en" }: { question: Question; lang?: s
       <a className="source__link" href={`#/q/${question.uid.replace("#", "/")}`}>
         Link to this question
       </a>
+      {foreign && (
+        <a className="source__link" href={`${GUIDE}#translate-a-file`} target="_blank" rel="noreferrer">
+          Translate it into {foreign.chosen}
+        </a>
+      )}
     </p>
   );
 }

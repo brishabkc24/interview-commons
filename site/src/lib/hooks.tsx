@@ -53,6 +53,15 @@ export function useLang(): string {
   return bank.data && !bank.data.languages.some((language) => language.code === lang) ? "en" : lang;
 }
 
+/** A question shown in another language than the one chosen: that language, or nothing when it is in the chosen one. */
+export function useForeign(question: { lang: string } | undefined): { code: string; name: string; dir: "rtl" | "ltr"; chosen: string } | undefined {
+  const lang = useLang();
+  const languages = useBank().data?.languages ?? [];
+  if (!question) return undefined;
+  const nameOf = (code: string) => languages.find((language) => language.code === code)?.name ?? code;
+  return question.lang === lang ? undefined : { code: question.lang, name: nameOf(question.lang), dir: directionOf(languages, question.lang), chosen: nameOf(lang) };
+}
+
 /** The text direction of the language questions are shown in. */
 export function useDir(): "rtl" | "ltr" {
   const lang = useLang();

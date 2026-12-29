@@ -9,7 +9,9 @@ import { Link, useParams } from "react-router-dom";
 import { CheckIcon, ClockIcon, SheetIcon } from "../components/Icons";
 import { GoIcon, Ring, SubjectGlyph, Words } from "../components/Motion";
 import { Empty, Load } from "../components/States";
+import { Translated } from "../components/Translated";
 import type { Index, Subject, Topic } from "../lib/bank";
+import { SOURCE } from "../lib/bank";
 import { clock, percent, plural } from "../lib/format";
 import { useBank, useLang, useTitle } from "../lib/hooks";
 import { dueCards, setLevel, useStore } from "../lib/store";
@@ -52,12 +54,20 @@ function TopicChips({ topics, to, kind, lang, seenBy }: { topics: Topic[]; to: (
     <ul>
       {topics.map((topic, index) => {
         const total = topic[kind][lang] ?? 0;
+        // In another language than English, a topic with translated questions carries that language's code.
+        const own = lang === SOURCE ? 0 : (topic.own[kind][lang] ?? 0);
         const seen = seenBy ? Math.min(seenBy.get(topic.slug)?.[0] ?? 0, total) : null;
         const done = seen !== null && total > 0 && seen === total;
         return (
           <li key={topic.slug} style={nth(Math.min(index, 14))}>
             <Link className="btn btn--quiet btn--small" to={to(topic)}>
               {topic.name}
+              {own > 0 && (
+                <span className="langtag langtag--own" title={`${num(own)} of ${num(total)} translated`}>
+                  {lang}
+                  <span className="visually-hidden">: {num(own)} translated</span>
+                </span>
+              )}
               <span className={done ? "topics__n topics__n--done" : "topics__n"}>
                 {done && <CheckIcon />}
                 {seen === null ? num(total) : `${num(seen)} / ${num(total)}`}
@@ -125,6 +135,8 @@ function SubjectView({ index, subject }: { index: Index; subject: Subject }) {
           </div>
         )}
       </header>
+
+      <Translated topics={subject.topics} />
 
       {running && (
         <section className="opens">

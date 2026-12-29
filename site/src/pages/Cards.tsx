@@ -9,14 +9,14 @@ import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import { CountUp } from "../components/Motion";
-import { SaveButton, Source } from "../components/QuestionBlock";
+import { LanguageTag, SaveButton, Source } from "../components/QuestionBlock";
 import { ResultHero } from "../components/ResultHero";
 import { Rich } from "../components/Rich";
 import { FocusBar } from "../components/Shell";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { loadByUids, loadPool, nextSet } from "../lib/bank";
 import type { Question } from "../lib/bank";
-import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useForeign, useLang, useLoad, useTitle } from "../lib/hooks";
 import { dueCards, getStore, rateCard } from "../lib/store";
 
 const DECK_SIZE = 10;
@@ -36,7 +36,7 @@ export function Cards() {
     if (due) return loadByUids(index, lang, waiting.slice(0, DECK_SIZE));
     // A mixed deck starts with the cards that are due, then goes on to new ones.
     const first = topic ? [] : await loadByUids(index, lang, waiting.slice(0, DECK_SIZE / 2));
-    const fresh = nextSet(await loadPool(index, lang, { subject, topic }, "qa"), getStore().last, DECK_SIZE);
+    const fresh = nextSet(await loadPool(index, lang, { subject, topic }, "qa"), getStore().last, DECK_SIZE, lang);
     return [...first, ...fresh.filter((card) => !first.includes(card))].slice(0, DECK_SIZE);
   }, [index, lang, subject, topic, due, round]);
   const found = index?.subjects.find((item) => item.slug === subject);
@@ -67,11 +67,13 @@ export function Cards() {
 type DeckProps = { subject: string; lang: string; cards: Question[]; title: string; back: string; backName: string; onAgain: () => void };
 
 function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProps) {
-  const dir = useDir();
+  const chosenDir = useDir();
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [known, setKnown] = useState(0);
   const card = cards[index];
+  const foreign = useForeign(card);
+  const dir = foreign ? foreign.dir : chosenDir;
 
   const rate = (knew: boolean) => {
     rateCard(card.uid, knew);
@@ -122,9 +124,12 @@ function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProp
       </FocusBar>
       <main className="container container--read sitting__body">
         {/* Keyed on the card, so each new one is dealt in. The edges behind it are the cards still to come. */}
-        <article key={card.uid} dir={dir} className={more > 0 ? "card__face card__face--more" : "card__face"}>
+        <article key={card.uid} dir={dir} lang={card.lang} className={more > 0 ? "card__face card__face--more" : "card__face"}>
           <div className="question__head">
-            <small className="card__topic">{card.topicName}</small>
+            <div className="question__label">
+              <small className="card__topic">{card.topicName}</small>
+              {foreign && <LanguageTag name={foreign.name} chosen={foreign.chosen} />}
+            </div>
             <SaveButton uid={card.uid} />
           </div>
           <div className="card__question" role="heading" aria-level={2}>

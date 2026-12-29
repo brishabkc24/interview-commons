@@ -10,6 +10,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { BoltIcon, ClockIcon, SaveIcon, SheetIcon } from "../components/Icons";
 import { CountUp, Flame, GoIcon, HeroScene, SubjectGlyph, Words, usePointerGlow } from "../components/Motion";
 import { Empty, Load } from "../components/States";
+import { Translated } from "../components/Translated";
 import type { Subject } from "../lib/bank";
 import { subjectOf } from "../lib/bank";
 import { REPO } from "../lib/brand";
@@ -137,19 +138,19 @@ export function Home() {
                     <strong>
                       <CountUp value={questions} ms={1600} />
                     </strong>
-                    <span>questions</span>
+                    <span>{questions === 1 ? "question" : "questions"}</span>
                   </li>
                   <li>
                     <strong>
                       <CountUp value={cards} ms={1300} />
                     </strong>
-                    <span>interview cards</span>
+                    <span>{cards === 1 ? "interview card" : "interview cards"}</span>
                   </li>
                   <li>
                     <strong>
                       <CountUp value={listed.length} />
                     </strong>
-                    <span>subjects</span>
+                    <span>{listed.length === 1 ? "subject" : "subjects"}</span>
                   </li>
                 </ul>
               </div>
@@ -167,6 +168,7 @@ export function Home() {
             </section>
             <Today mock={tests.some((test) => test.slug === "mock-round")} />
             <HomeSearch />
+            <Translated topics={listed.flatMap((subject) => subject.topics)} />
             <ul className="examgrid">
               {listed.map((subject, index) => {
                 const mcq = countOf(subject, "mcq", lang);
