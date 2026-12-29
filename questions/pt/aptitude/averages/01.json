@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A média dos primeiros n números naturais é 23. Qual é o valor de n?",
+    "options": [
+      "45",
+      "46",
+      "23",
+      "44"
+    ],
+    "answer": 0,
+    "explanation": "A média de 1 até n é (n + 1)/2 = 23, logo n = 45."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Uma aluna tira 60% numa prova de 50 pontos e 75% numa prova de 150 pontos. Qual é a porcentagem total dela nas duas provas juntas?",
+    "options": [
+      "71.25%",
+      "67.5%",
+      "70%",
+      "72.5%"
+    ],
+    "answer": 0,
+    "explanation": "Pontos obtidos $= 30 + 112.5 = 142.5$ de 200, o que dá $71.25\\%$; a média simples de 67.5% ignora que as provas têm pontuações máximas diferentes."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "O nível de bateria de um celular foi anotado às 9h da manhã em cada um de sete dias. A média das quatro primeiras leituras foi 62%, a das quatro últimas foi 58% e a dos sete dias foi 60%. Qual foi a leitura no quarto dia?",
+    "options": [
+      "58%",
+      "62%",
+      "64%",
+      "60%"
+    ],
+    "answer": 3,
+    "explanation": "O quarto dia entra nos dois grupos: $4 \\times 62 + 4 \\times 58 - 7 \\times 60 = 248 + 232 - 420 = 60$, logo a leitura foi 60%."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A média de um arremessador de críquete (corridas cedidas por wicket conquistado) é 12.4. Na partida seguinte, ele conquista 5 wickets cedendo 26 corridas, e sua média cai para 12. Quantos wickets ele tinha conquistado antes dessa partida?",
+    "options": [
+      "80",
+      "90",
+      "85",
+      "75"
+    ],
+    "answer": 2,
+    "explanation": "Com n wickets antes, $\\frac{12.4n + 26}{n + 5} = 12$, logo $12.4n + 26 = 12n + 60$, o que dá $0.4n = 34$ e $n = 85$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Uma executiva de vendas de telecom fechou em média 24 negócios por mês durante 9 meses. Quantos negócios ela precisa fechar no 10º mês para elevar sua média para 26?",
+    "options": [
+      "46",
+      "42",
+      "26",
+      "44"
+    ],
+    "answer": 3,
+    "explanation": "Ela precisa de $10 \\times 26 = 260$ negócios no total e tem $9 \\times 24 = 216$, logo precisa de $260 - 216 = 44$."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Qual é a média dos primeiros 25 números naturais ímpares?",
+    "options": [
+      "26",
+      "25",
+      "13",
+      "24.5"
+    ],
+    "answer": 1,
+    "explanation": "A soma dos primeiros n números ímpares é $n^2$, logo a média é $\\frac{25^2}{25} = 25$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Qual é a média de todos os múltiplos de 6 que estão entre 100 e 200?",
+    "options": [
+      "153",
+      "150",
+      "147",
+      "156"
+    ],
+    "answer": 1,
+    "explanation": "Eles vão de 102, 108, ..., 198, uma progressão aritmética, logo a média é $\\frac{102 + 198}{2} = 150$."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Em quanto a média dos primeiros 100 números naturais supera a média dos primeiros 60 números naturais?",
+    "options": [
+      "40",
+      "19.5",
+      "20",
+      "20.5"
+    ],
+    "answer": 2,
+    "explanation": "As médias são $\\frac{101}{2} = 50.5$ e $\\frac{61}{2} = 30.5$, que diferem em 20."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Qual é a média dos primeiros 20 múltiplos ímpares de 3?",
+    "options": [
+      "61.5",
+      "57",
+      "60",
+      "63"
+    ],
+    "answer": 2,
+    "explanation": "Eles são 3, 9, 15, ..., 117, uma progressão aritmética, logo a média é $\\frac{3 + 117}{2} = 60$."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A média de rebatidas de um jogador de críquete é 36. Ele marca 96 na entrada seguinte e sua média sobe para 40. Quantas entradas ele jogou no total, contando a última?",
+    "options": [
+      "15",
+      "16",
+      "24",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "Se ele tinha jogado n entradas, $36n + 96 = 40(n + 1)$, logo $4n = 56$ e $n = 14$. Com a nova entrada, ele jogou 15."
+  }
+]
