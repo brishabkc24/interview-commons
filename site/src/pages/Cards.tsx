@@ -16,8 +16,9 @@ import { FocusBar } from "../components/Shell";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { loadByUids, loadPool, nextSet } from "../lib/bank";
 import type { Question } from "../lib/bank";
-import { useBank, useDir, useForeign, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useForeign, useLang, useLoad, useTitle, useTopicName } from "../lib/hooks";
 import { dueCards, getStore, rateCard } from "../lib/store";
+import { useWords } from "../lib/words";
 
 const DECK_SIZE = 10;
 
@@ -29,6 +30,7 @@ export function Cards() {
   const [round, setRound] = useState(0);
   const bank = useBank();
   const lang = useLang();
+  const { t } = useWords();
   const index = bank.data;
   const loaded = useLoad(async () => {
     if (!index) return undefined;
@@ -40,7 +42,8 @@ export function Cards() {
     return [...first, ...fresh.filter((card) => !first.includes(card))].slice(0, DECK_SIZE);
   }, [index, lang, subject, topic, due, round]);
   const found = index?.subjects.find((item) => item.slug === subject);
-  const title = due ? "Cards due for review" : found?.topics.find((item) => item.slug === topic)?.name ?? (found ? `${found.name} cards` : "Interview cards");
+  const title = due ? t("cards.due") : found?.topics.find((item) => item.slug === topic)?.name ?? (found ? t("cards.ofSubject", { subject: found.name }) : t("subject.cards"));
+  const backLabel = found ? t("practice.backTo", { name: found.name }) : t("practice.backToSubject");
   const back = `/subject/${subject}`;
   useTitle(title);
 
@@ -49,12 +52,12 @@ export function Cards() {
   else if (!loaded.data || loaded.loading) body = <Skeleton shape="question" />;
   else if (!loaded.data.length) {
     body = (
-      <Empty title={due ? "No cards are due." : "No cards here yet."} action={<Link className="btn" to={back}>Back to {found?.name ?? "the subject"}</Link>}>
-        {due ? "A card you rate comes back on a later day: sooner if it needed work, later each time you knew it." : "This topic has no cards in this language yet."}
+      <Empty title={t(due ? "cards.noDue" : "cards.none")} action={<Link className="btn" to={back}>{backLabel}</Link>}>
+        {t(due ? "cards.noDueText" : "cards.noneText")}
       </Empty>
     );
   } else {
-    return <Deck key={round} subject={subject} lang={lang} cards={loaded.data} title={title} back={back} backName={found?.name ?? "the subject"} onAgain={() => setRound((n) => n + 1)} />;
+    return <Deck key={round} subject={subject} lang={lang} cards={loaded.data} title={title} back={back} backLabel={backLabel} onAgain={() => setRound((n) => n + 1)} />;
   }
   return (
     <div className="sitting" data-exam={subject}>
@@ -64,10 +67,12 @@ export function Cards() {
   );
 }
 
-type DeckProps = { subject: string; lang: string; cards: Question[]; title: string; back: string; backName: string; onAgain: () => void };
+type DeckProps = { subject: string; lang: string; cards: Question[]; title: string; back: string; backLabel: string; onAgain: () => void };
 
-function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProps) {
+function Deck({ subject, lang, cards, title, back, backLabel, onAgain }: DeckProps) {
   const chosenDir = useDir();
+  const { t } = useWords();
+  const topicName = useTopicName();
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [known, setKnown] = useState(0);
@@ -88,25 +93,25 @@ function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProp
       <div className="sitting" data-exam={subject}>
         <FocusBar back={back} title={title} part={1} whole={1} />
         <main className="container container--read sitting__body page-enter">
-          <h2 className="visually-hidden">Your result</h2>
+          <h2 className="visually-hidden">{t("practice.result")}</h2>
           <ResultHero
             share={cards.length ? known / cards.length : 0}
             figure={<CountUp value={known} />}
-            of={`of ${cards.length}`}
-            praise={known === cards.length ? "Every card known" : "Deck done"}
-            detail="Cards that needed work come back tomorrow; the ones you knew come back after a longer gap each time."
+            of={t("practice.outOf", { n: cards.length })}
+            praise={t(known === cards.length ? "cards.allKnown" : "cards.done")}
+            detail={t("cards.detail")}
             tally={[
-              { label: "I knew", value: known, tone: "right" },
-              { label: "To work on", value: cards.length - known, tone: "wrong" },
+              { label: t("cards.knew"), value: known, tone: "right" },
+              { label: t("cards.toWork"), value: cards.length - known, tone: "wrong" },
             ]}
             win={known > cards.length / 2}
           />
           <div className="dialog__actions sitting__actions">
             <button type="button" className="btn" onClick={onAgain}>
-              Ten more cards
+              {t("cards.more")}
             </button>
             <Link className="btn btn--quiet" to={back}>
-              Back to {backName}
+              {backLabel}
             </Link>
           </div>
         </main>
@@ -118,16 +123,14 @@ function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProp
   return (
     <div className="sitting" data-exam={subject}>
       <FocusBar back={back} title={title} part={index} whole={cards.length}>
-        <span className="focusbar__count">
-          {index + 1} of {cards.length}
-        </span>
+        <span className="focusbar__count">{t("practice.place", { n: index + 1, all: cards.length })}</span>
       </FocusBar>
       <main className="container container--read sitting__body">
         {/* Keyed on the card, so each new one is dealt in. The edges behind it are the cards still to come. */}
         <article key={card.uid} dir={dir} lang={card.lang} className={more > 0 ? "card__face card__face--more" : "card__face"}>
           <div className="question__head">
             <div className="question__label">
-              <small className="card__topic">{card.topicName}</small>
+              <small className="card__topic">{topicName(card)}</small>
               {foreign && <LanguageTag name={foreign.name} chosen={foreign.chosen} />}
             </div>
             <SaveButton uid={card.uid} />
@@ -138,7 +141,7 @@ function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProp
           {open ? (
             <>
               <div className="well card__answer">
-                <h3>A model answer</h3>
+                <h3>{t("question.modelAnswer")}</h3>
                 <div className="well__text">
                   <Rich text={card.explanation} />
                 </div>
@@ -146,7 +149,7 @@ function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProp
               <Source question={card} lang={lang} />
             </>
           ) : (
-            <p className="card__hint">Answer it in your own words first, then show the model answer.</p>
+            <p className="card__hint">{t("cards.hint")}</p>
           )}
         </article>
       </main>
@@ -155,15 +158,15 @@ function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProp
           {open ? (
             <>
               <button type="button" className="btn btn--quiet" onClick={() => rate(false)}>
-                Need to work on it
+                {t("cards.needWork")}
               </button>
               <button type="button" className="btn" onClick={() => rate(true)}>
-                I knew this
+                {t("cards.knewThis")}
               </button>
             </>
           ) : (
             <button type="button" className="btn" onClick={() => setOpen(true)}>
-              Show the answer
+              {t("question.showAnswer")}
             </button>
           )}
         </div>

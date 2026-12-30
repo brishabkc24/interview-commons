@@ -1,0 +1,9 @@
+{
+  "title": "Search",
+  "placeholder": "Try: deadlock, compound interest, left join",
+  "note": "{n} questions and cards to search. It looks at the start of each question and at topic names.",
+  "nothing": "Nothing found.",
+  "nothingText": "Try fewer words, or a topic name.",
+  "first": "Showing the first {most} of {total} found.",
+  "found": { "one": "{n} found.", "other": "{n} found." }
+}

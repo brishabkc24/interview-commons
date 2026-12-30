@@ -173,6 +173,11 @@ language and one file a screen. English is the source:
 | `words/en/shell.json` | The top bar, the menu and the foot of the page |
 | `words/en/home.json` | The home page |
 | `words/en/subject.json` | A subject's page |
+| `words/en/question.json` | A question, wherever it is shown: its hints, verdicts and links |
+| `words/en/practice.json` | A practice set, today's challenge and the result |
+| `words/en/cards.json` | The interview cards |
+| `words/en/saved.json` | The saved questions and the mistakes |
+| `words/en/search.json` | The search page |
 | `words/en/common.json` | Counts used on several screens |
 | `words/en/names.json` | The names of subjects, topics and tests |
 

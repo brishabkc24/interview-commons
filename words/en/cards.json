@@ -1,0 +1,17 @@
+{
+  "ofSubject": "{subject} cards",
+  "due": "Cards due for review",
+  "none": "No cards here yet.",
+  "noneText": "This topic has no cards in this language yet.",
+  "noDue": "No cards are due.",
+  "noDueText": "A card you rate comes back on a later day: sooner if it needed work, later each time you knew it.",
+  "hint": "Answer it in your own words first, then show the model answer.",
+  "needWork": "Need to work on it",
+  "knewThis": "I knew this",
+  "allKnown": "Every card known",
+  "done": "Deck done",
+  "detail": "Cards that needed work come back tomorrow; the ones you knew come back after a longer gap each time.",
+  "knew": "I knew",
+  "toWork": "To work on",
+  "more": "Ten more cards"
+}

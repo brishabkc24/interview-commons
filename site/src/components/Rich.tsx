@@ -11,6 +11,8 @@
 import { Fragment, useEffect, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
 
+import { useWords } from "../lib/words";
+
 type Katex = { renderToString: (tex: string, options: { throwOnError: boolean }) => string };
 
 let katex: Katex | null = null;
@@ -51,6 +53,7 @@ export function withoutFigures(text: string): string {
 
 /** One drawing: straight lines, shapes, circles, dots and short labels on a small board. */
 function Figure({ size, body }: { size: string; body: string }) {
+  const { t } = useWords();
   const [width, height] = size.trim().split(/\s+/).map(Number);
   if (!(width > 0 && height > 0)) return null;
   const marks: ReactNode[] = [];
@@ -83,7 +86,7 @@ function Figure({ size, body }: { size: string; body: string }) {
       viewBox={`${-pad} ${-pad} ${width + 2 * pad} ${height + 2 * pad}`}
       style={{ aspectRatio: `${width + 2 * pad} / ${height + 2 * pad}` }}
       role="img"
-      aria-label="Figure for this question"
+      aria-label={t("question.figure")}
     >
       {marks}
     </svg>

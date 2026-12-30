@@ -18,6 +18,8 @@ import type { Given, Question } from "../lib/bank";
 import { GUIDE, REPO } from "../lib/brand";
 import { LETTERS } from "../lib/format";
 import { toggleSaved, useStore } from "../lib/store";
+import { useWords } from "../lib/words";
+import type { Key } from "../lib/words";
 import { CheckIcon, CrossIcon, FlagIcon, SaveIcon } from "./Icons";
 import { Rich } from "./Rich";
 
@@ -42,11 +44,11 @@ type Props = {
   children?: ReactNode;
 };
 
-const HINT: Partial<Record<Question["kind"], string>> = {
-  multi: "Choose all that apply.",
-  tf: "True or false?",
-  num: "Type the number.",
-  order: "Put these in the right order.",
+const HINT: Partial<Record<Question["kind"], Key>> = {
+  multi: "question.hintMulti",
+  tf: "question.hintTf",
+  num: "question.hintNum",
+  order: "question.hintOrder",
 };
 
 function Tick() {
@@ -67,6 +69,7 @@ function Cross() {
 
 export function QuestionBlock({ question, order, given, reveal = false, onGive, live = false, number, label, tools, lang, children }: Props) {
   const kind = question.kind;
+  const { t, rich } = useWords();
   const chosenDir = useDir();
   // A question with no translation yet is shown in English, and says so.
   const foreign = useForeign(question);
@@ -81,7 +84,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
   let body: ReactNode = null;
   if (kind === "mcq" || kind === "tf" || kind === "multi") {
     const choices: { key: number | boolean; text: string }[] =
-      kind === "tf" ? [{ key: true, text: "True" }, { key: false, text: "False" }] : order.map((option) => ({ key: option, text: question.options[option] }));
+      kind === "tf" ? [{ key: true, text: t("question.true") }, { key: false, text: t("question.false") }] : order.map((option) => ({ key: option, text: question.options[option] }));
     const picked = (key: number | boolean) => (kind === "multi" ? Array.isArray(value) && value.includes(key as number) : value === key);
     const rightOne = (key: number | boolean) => (kind === "multi" ? (question.answer as number[]).includes(key as number) : key === question.answer);
     const pick = (key: number | boolean) => {
@@ -99,7 +102,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
           const inside = (
             <>
               <span className="option__box">
-                <span className="option__letter">{kind === "tf" ? (choice.key ? "T" : "F") : LETTERS[place]}</span>
+                <span className="option__letter">{kind === "tf" ? t(choice.key ? "question.trueLetter" : "question.falseLetter") : LETTERS[place]}</span>
                 {isRightOne && <Tick />}
                 {isWrong && <Cross />}
               </span>
@@ -107,13 +110,13 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
               {isRightOne && (
                 <span className="option__verdict">
                   <CheckIcon />
-                  {kind === "multi" ? (isChosen ? "Right" : "Missed") : isChosen ? "Right" : "Right answer"}
+                  {t(kind === "multi" ? (isChosen ? "question.right" : "question.missed") : isChosen ? "question.right" : "question.rightAnswer")}
                 </span>
               )}
               {isWrong && (
                 <span className="option__verdict">
                   <CrossIcon />
-                  {kind === "multi" ? "Not right" : "Your answer"}
+                  {t(kind === "multi" ? "question.notRight" : "question.yourAnswer")}
                 </span>
               )}
             </>
@@ -138,13 +141,13 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
     body = (
       <div className={`numbox${went}`}>
         <label className="numbox__field">
-          <span className="visually-hidden">Your answer</span>
+          <span className="visually-hidden">{t("question.yourAnswer")}</span>
           <input
             className="input"
             type="text"
             inputMode="decimal"
             autoComplete="off"
-            placeholder="Your answer"
+            placeholder={t("question.yourAnswer")}
             value={typed}
             readOnly={!open}
             onChange={(event) => change(event.target.value)}
@@ -155,7 +158,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
         {reveal && (
           <p className="numbox__right">
             <CheckIcon />
-            Right answer: <strong>{String(question.answer)}</strong> {question.unit}
+            {rich("question.rightAnswerIs", { answer: String(question.answer), unit: question.unit ?? "" }, { b: (text) => <strong>{text}</strong> })}
           </p>
         )}
       </div>
@@ -180,12 +183,12 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
                 </span>
                 {open && (
                   <span className="orderitem__moves">
-                    <button type="button" className="iconbtn" aria-label={`Move "${question.options[option]}" up`} disabled={at === 0} onClick={() => move(at, -1)}>
+                    <button type="button" className="iconbtn" aria-label={t("question.moveUp", { item: question.options[option] })} disabled={at === 0} onClick={() => move(at, -1)}>
                       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="m4.5 11 4.5-4.5 4.5 4.5" />
                       </svg>
                     </button>
-                    <button type="button" className="iconbtn" aria-label={`Move "${question.options[option]}" down`} disabled={at === places.length - 1} onClick={() => move(at, 1)}>
+                    <button type="button" className="iconbtn" aria-label={t("question.moveDown", { item: question.options[option] })} disabled={at === places.length - 1} onClick={() => move(at, 1)}>
                       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="m4.5 7 4.5 4.5L13.5 7" />
                       </svg>
@@ -199,7 +202,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
         </ol>
         {reveal && !isRight(question, given) && (
           <div className="orderright">
-            <h3>The right order</h3>
+            <h3>{t("question.rightOrder")}</h3>
             <ol>
               {question.options.map((option, at) => (
                 <li key={at}>
@@ -219,7 +222,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
       <div className="question__head">
         <div className="question__label">
           {number !== undefined && (
-            <h2 className="question__number" aria-label={`Question ${number}`}>
+            <h2 className="question__number" aria-label={t("question.number", { n: number })}>
               {number}
             </h2>
           )}
@@ -231,12 +234,12 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
       <div className="question__text">
         <Rich text={question.text} />
       </div>
-      {HINT[kind] && !reveal && <p className="question__hint">{HINT[kind]}</p>}
+      {HINT[kind] && !reveal && <p className="question__hint">{t(HINT[kind])}</p>}
       {body}
       {drafted && open && (
         <div className="question__check">
           <button type="button" className="btn" disabled={!ready} onClick={() => draft !== null && onGive?.(draft)}>
-            Check my answer
+            {t("question.check")}
           </button>
         </div>
       )}
@@ -248,20 +251,23 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
 
 /** Marks a question that is shown in English because it has no translation yet. */
 export function LanguageTag({ name, chosen }: { name: string; chosen: string }) {
+  const { t } = useWords();
+  const why = t("question.notIn", { language: chosen });
   return (
-    <span className="langtag" lang="en" title={`Not in ${chosen} yet`}>
+    <span className="langtag" lang="en" title={why}>
       {name}
-      <span className="visually-hidden">: not in {chosen} yet</span>
+      <span className="visually-hidden">: {why}</span>
     </span>
   );
 }
 
 /** Why the right answer is right, shown under a question once it has been answered. */
 export function Explanation({ text }: { text: string }) {
+  const { t } = useWords();
   if (!text) return null;
   return (
     <div className="well">
-      <h3>Explanation</h3>
+      <h3>{t("question.explanation")}</h3>
       <div className="well__text">
         <Rich text={text} />
       </div>
@@ -271,9 +277,10 @@ export function Explanation({ text }: { text: string }) {
 
 /** Keeps a question for later, or lets it go. Kept in this browser. */
 export function SaveButton({ uid }: { uid: string }) {
+  const { t } = useWords();
   const on = useStore().saved.includes(uid);
   return (
-    <button type="button" className="iconbtn" aria-pressed={on} aria-label={on ? "Remove from saved" : "Save this question"} onClick={() => toggleSaved(uid)}>
+    <button type="button" className="iconbtn" aria-pressed={on} aria-label={t(on ? "question.unsave" : "question.save")} onClick={() => toggleSaved(uid)}>
       <SaveIcon filled={on} />
     </button>
   );
@@ -285,6 +292,7 @@ export function SaveButton({ uid }: { uid: string }) {
  * reported on the project's issue list with the question already named.
  */
 export function Source({ question }: { question: Question; lang?: string }) {
+  const { t } = useWords();
   const foreign = useForeign(question);
   const file = `questions/${question.lang}/${question.subject}/${question.topic}/${question.file}.json`;
   const report = new URLSearchParams({ template: "wrong-question.yml", title: `Wrong question: ${question.uid}`, question: question.uid });
@@ -292,17 +300,17 @@ export function Source({ question }: { question: Question; lang?: string }) {
     <p className="source">
       <a className="source__link" href={`${REPO}/issues/new?${report}`} target="_blank" rel="noreferrer">
         <FlagIcon />
-        Report a mistake
+        {t("question.report")}
       </a>
       <a className="source__link" href={`${REPO}/blob/main/${file}`} target="_blank" rel="noreferrer">
-        See this question's file
+        {t("question.file")}
       </a>
       <a className="source__link" href={`#/q/${question.uid.replace("#", "/")}`}>
-        Link to this question
+        {t("question.link")}
       </a>
       {foreign && (
         <a className="source__link" href={`${GUIDE}#translate-a-file`} target="_blank" rel="noreferrer">
-          Translate it into {foreign.chosen}
+          {t("question.translate", { language: foreign.chosen })}
         </a>
       )}
     </p>

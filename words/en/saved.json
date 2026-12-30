@@ -1,0 +1,16 @@
+{
+  "tabs": "Saved or mistakes",
+  "questions": "Saved questions",
+  "mistakes": "Mistakes",
+  "due": "Cards due",
+  "nothing": "Nothing saved yet.",
+  "nothingText": "Tap the bookmark on any question to keep it here for a second look.",
+  "start": "Start practising",
+  "otherLanguage": "Your saved questions are not in this language.",
+  "otherLanguageText": "Pick the language you saved them in at the top.",
+  "noMistakes": "No mistakes waiting.",
+  "noMistakesText": "A question you get wrong is kept here until you get it right in practice.",
+  "mistakesText": "Practise them until each one comes out right.",
+  "noDueText": "A card you rate comes back on a later day: tomorrow if it needed work, after a longer gap each time you knew it.",
+  "dueText": "Go over them again while they are fresh."
+}

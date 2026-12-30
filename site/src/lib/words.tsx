@@ -7,8 +7,13 @@
 import { Fragment, createContext, useContext } from "react";
 import type { ReactNode } from "react";
 
+import cards from "../../../words/en/cards.json";
 import common from "../../../words/en/common.json";
 import home from "../../../words/en/home.json";
+import practice from "../../../words/en/practice.json";
+import question from "../../../words/en/question.json";
+import saved from "../../../words/en/saved.json";
+import search from "../../../words/en/search.json";
 import shell from "../../../words/en/shell.json";
 import subject from "../../../words/en/subject.json";
 import type { Index } from "./bank";
@@ -17,7 +22,7 @@ import { choose, fill, localeOf, pieces } from "./phrase";
 import type { Phrase, Values } from "./phrase";
 
 /** One entry a file of words/en: the file's name comes before each of its phrases, as in "home.title". */
-const FILES = { common, home, shell, subject };
+const FILES = { cards, common, home, practice, question, saved, search, shell, subject };
 type Files = typeof FILES;
 export type Key = { [File in keyof Files]: `${File & string}.${keyof Files[File] & string}` }[keyof Files];
 

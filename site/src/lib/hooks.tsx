@@ -85,6 +85,16 @@ export function useDir(): "rtl" | "ltr" {
   return directionOf(useBank().data?.languages ?? [], lang);
 }
 
+/** The name of a question's topic as the chosen language has it, for the small label over a question. */
+export function useTopicName(): (question: { subject: string; topic: string; topicName: string }) => string {
+  const index = useBank().data;
+  return useMemo(() => {
+    const names = new Map<string, string>();
+    for (const subject of index?.subjects ?? []) for (const topic of subject.topics) names.set(`${subject.slug}/${topic.slug}`, topic.name);
+    return (question) => names.get(`${question.subject}/${question.topic}`) ?? question.topicName;
+  }, [index]);
+}
+
 export function useTitle(title: string): void {
   useEffect(() => {
     document.title = title ? `${title} · ${SITE_NAME}` : SITE_NAME;

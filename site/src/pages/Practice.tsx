@@ -17,9 +17,11 @@ import type { Pip } from "../components/Shell";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { isRight, loadByUids, loadPool, nextSet, shuffled } from "../lib/bank";
 import type { Given, Question } from "../lib/bank";
-import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useLang, useLoad, useTitle, useTopicName } from "../lib/hooks";
 import { displayOrder, randomSeed } from "../lib/shuffle";
 import { getStore, record } from "../lib/store";
+import { useWords } from "../lib/words";
+import type { Key } from "../lib/words";
 
 const SET_SIZE = 10;
 
@@ -32,6 +34,8 @@ export function Practice() {
   const [round, setRound] = useState(0);
   const bank = useBank();
   const lang = useLang();
+  const words = useWords();
+  const { t } = words;
   const index = bank.data;
 
   const loaded = useLoad(async () => {
@@ -50,7 +54,8 @@ export function Practice() {
   }, [index, lang, subject, topic, group, mistakes, round]);
 
   const found = index?.subjects.find((item) => item.slug === subject);
-  const title = mistakes ? "My mistakes" : found?.topics.find((item) => item.slug === topic)?.name ?? group ?? found?.name ?? "Practice";
+  const title = mistakes ? t("subject.mistakes") : found?.topics.find((item) => item.slug === topic)?.name ?? (group ? words.group(group) : undefined) ?? found?.name ?? t("practice.title");
+  const backLabel = found ? t("practice.backTo", { name: found.name }) : t("practice.backToSubject");
   const back = `/subject/${subject}`;
   useTitle(title);
   const again = useCallback(() => setRound((n) => n + 1), []);
@@ -60,12 +65,12 @@ export function Practice() {
   else if (!loaded.data || loaded.loading) body = <Skeleton shape="question" />;
   else if (!loaded.data.length) {
     body = (
-      <Empty title={mistakes ? "No mistakes to practise." : "No questions here yet."} action={<Link className="btn" to={back}>Back to {found?.name ?? "the subject"}</Link>}>
-        {mistakes ? "A question you get wrong is kept here until you get it right." : "This topic has no questions in this language yet."}
+      <Empty title={t(mistakes ? "practice.noMistakes" : "practice.none")} action={<Link className="btn" to={back}>{backLabel}</Link>}>
+        {t(mistakes ? "practice.noMistakesText" : "practice.noneText")}
       </Empty>
     );
   } else {
-    return <PracticeSet key={round} subject={subject} lang={lang} questions={loaded.data} title={title} back={back} backName={found?.name ?? "the subject"} onAgain={again} />;
+    return <PracticeSet key={round} subject={subject} lang={lang} questions={loaded.data} title={title} back={back} backLabel={backLabel} onAgain={again} />;
   }
   return (
     <div className="sitting" data-exam={subject}>
@@ -81,17 +86,23 @@ type SetProps = {
   questions: Question[];
   title: string;
   back: string;
-  backName: string;
+  /** The words on the way back, such as "Back to Aptitude". */
+  backLabel: string;
   /** Deals another set; left out (the daily challenge), there is no "more" button. */
   onAgain?: () => void;
   /** Told the score once, when the last question has been passed. */
   onDone?: (right: number, outOf: number) => void;
 };
 
-const PRAISE = ["Keep at it", "A fair start", "Getting there", "Good work", "Excellent", "Perfect score"];
+const PRAISE: Key[] = ["practice.praise0", "practice.praise1", "practice.praise2", "practice.praise3", "practice.praise4", "practice.praise5"];
 
-export function PracticeSet({ subject, lang, questions, title, back, backName, onAgain, onDone }: SetProps) {
+export function PracticeSet({ subject, lang, questions, title, back, backLabel, onAgain, onDone }: SetProps) {
   const dir = useDir();
+  const { t } = useWords();
+  const topicName = useTopicName();
+  // The letters on the True and False boxes also answer from the keyboard, beside T and F.
+  const trueKey = t("question.trueLetter").toLowerCase();
+  const falseKey = t("question.falseLetter").toLowerCase();
   const [index, setIndex] = useState(0);
   const [picks, setPicks] = useState<Record<string, Given>>({});
   const [done, setDone] = useState(false);
@@ -149,12 +160,13 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
       const key = event.key.toLowerCase();
       const place = "1234".indexOf(key) >= 0 ? "1234".indexOf(key) : "abcd".indexOf(key);
       if (question.kind === "mcq" && place >= 0 && key.length === 1) choose(order[place]);
+      else if (question.kind === "tf" && (key === trueKey || key === falseKey)) choose(key === trueKey);
       else if (question.kind === "tf" && (key === "t" || key === "f")) choose(key === "t");
       else if (event.key === "Enter" && answered) next();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [answered, choose, done, next, order, question.kind]);
+  }, [answered, choose, done, falseKey, next, order, question.kind, trueKey]);
 
   if (done) {
     const tried = questions.filter((q) => picks[q.uid] !== undefined).length;
@@ -162,22 +174,17 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
       <div className="sitting" data-exam={subject}>
         <FocusBar back={back} title={title} pips={pips} />
         <main className="container container--read sitting__body page-enter">
-          <h2 className="visually-hidden">Your result</h2>
+          <h2 className="visually-hidden">{t("practice.result")}</h2>
           <ResultHero
             share={right / questions.length}
             figure={<CountUp value={right} />}
-            of={`of ${questions.length}`}
-            praise={PRAISE[Math.min(PRAISE.length - 1, Math.floor((right / questions.length) * (PRAISE.length - 1) + 0.001))]}
-            detail={
-              <>
-                {right} right out of {questions.length}
-                {tried < questions.length ? `, ${questions.length - tried} skipped` : ""}
-              </>
-            }
+            of={t("practice.outOf", { n: questions.length })}
+            praise={t(PRAISE[Math.min(PRAISE.length - 1, Math.floor((right / questions.length) * (PRAISE.length - 1) + 0.001))])}
+            detail={tried < questions.length ? t("practice.detailSkipped", { right, all: questions.length, skipped: questions.length - tried }) : t("practice.detail", { right, all: questions.length })}
             tally={[
-              { label: "Right", value: right, tone: "right" },
-              { label: "Wrong", value: tried - right, tone: "wrong" },
-              { label: "Skipped", value: questions.length - tried, tone: "plain" },
+              { label: t("practice.tallyRight"), value: right, tone: "right" },
+              { label: t("practice.tallyWrong"), value: tried - right, tone: "wrong" },
+              { label: t("practice.tallySkipped"), value: questions.length - tried, tone: "plain" },
             ]}
             win={right >= questions.length * 0.7}
           />
@@ -192,7 +199,7 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
                     </span>
                     <span className="row__side">
                       <span className={`row__verdict${pick === undefined ? "" : isRight(q, pick) ? " is-right" : " is-wrong"}`}>
-                        {pick === undefined ? "Skipped" : isRight(q, pick) ? "Right" : "Wrong"}
+                        {t(pick === undefined ? "practice.wentSkipped" : isRight(q, pick) ? "practice.wentRight" : "practice.wentWrong")}
                       </span>
                     </span>
                   </div>
@@ -203,11 +210,11 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
           <div className="dialog__actions sitting__actions">
             {onAgain && (
               <button type="button" className="btn" onClick={onAgain}>
-                Ten more
+                {t("practice.more")}
               </button>
             )}
             <Link className={onAgain ? "btn btn--quiet" : "btn"} to={back}>
-              Back to {backName}
+              {backLabel}
             </Link>
           </div>
         </main>
@@ -223,12 +230,10 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
           <span key={streak} className="streak">
             <Flame />
             <b>{streak}</b>
-            <span className="streak__words"> in a row</span>
+            <span className="streak__words"> {t("practice.inARow", { n: streak })}</span>
           </span>
         )}
-        <span className="focusbar__count">
-          {index + 1} of {questions.length}
-        </span>
+        <span className="focusbar__count">{t("practice.place", { n: index + 1, all: questions.length })}</span>
       </FocusBar>
       <main className="container container--read sitting__body">
         <QuestionBlock
@@ -239,7 +244,7 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
           reveal={answered}
           onGive={choose}
           number={index + 1}
-          label={question.topicName}
+          label={topicName(question)}
           tools={<SaveButton uid={question.uid} />}
           lang={lang}
         >
@@ -249,7 +254,7 @@ export function PracticeSet({ subject, lang, questions, title, back, backName, o
       <footer className="actionbar">
         <div className="container container--read actionbar__row">
           <button key={answered ? "go" : "skip"} type="button" className={answered ? "btn actionbar__go" : "btn btn--quiet"} onClick={next}>
-            {answered ? (last ? "See the result" : "Next question") : last ? "Skip and finish" : "Skip"}
+            {t(answered ? (last ? "practice.seeResult" : "practice.next") : last ? "practice.skipFinish" : "practice.skip")}
           </button>
         </div>
       </footer>

@@ -9,9 +9,10 @@ import { Rich } from "../components/Rich";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { isRight, loadTopic } from "../lib/bank";
 import type { Given } from "../lib/bank";
-import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useLang, useLoad, useTitle, useTopicName } from "../lib/hooks";
 import { displayOrder, randomSeed } from "../lib/shuffle";
 import { rateCard, record } from "../lib/store";
+import { useWords } from "../lib/words";
 
 /** A new address is a new question: nothing answered, nothing showing. */
 export function QuestionPage() {
@@ -23,22 +24,24 @@ function OneQuestion({ subject, topic, file, id }: { subject: string; topic: str
   const bank = useBank();
   const lang = useLang();
   const dir = useDir();
+  const { t } = useWords();
+  const topicName = useTopicName();
   const index = bank.data;
   const loaded = useLoad(async () => (index ? loadTopic(index, lang, subject, topic) : undefined), [index, lang, subject, topic]);
   const question = loaded.data?.find((item) => item.file === file && String(item.id) === id);
   const [given, setGiven] = useState<Given | null>(null);
   const [open, setOpen] = useState(false);
   const [seed] = useState(randomSeed);
-  useTitle(question ? question.topicName : "Question");
+  useTitle(question ? topicName(question) : t("question.title"));
 
   if (bank.error || loaded.error) return <ErrorNote message={bank.error ?? loaded.error ?? ""} onRetry={bank.error ? bank.reload : loaded.reload} />;
   if (!loaded.data) return <Skeleton shape="question" />;
-  if (!question) return <Empty title="That question is not in the bank." action={<Link className="btn" to="/">Go home</Link>}>It may have been moved, or the link is mistyped.</Empty>;
+  if (!question) return <Empty title={t("question.gone")} action={<Link className="btn" to="/">{t("shell.goHome")}</Link>}>{t("question.goneText")}</Empty>;
 
   const more = (
     <div className="head__actions onequestion__more">
       <Link className="btn btn--quiet" to={question.kind === "qa" ? `/cards/${subject}?topic=${topic}` : `/practice/${subject}?topic=${topic}`}>
-        More on {question.topicName}
+        {t("question.more", { topic: topicName(question) })}
         <GoIcon />
       </Link>
     </div>
@@ -49,7 +52,7 @@ function OneQuestion({ subject, topic, file, id }: { subject: string; topic: str
       <div data-exam={subject} className="onequestion">
         <article dir={dir} className="card__face">
           <div className="question__head">
-            <small className="card__topic">{question.topicName}</small>
+            <small className="card__topic">{topicName(question)}</small>
             <SaveButton uid={question.uid} />
           </div>
           <div className="card__question" role="heading" aria-level={1}>
@@ -58,7 +61,7 @@ function OneQuestion({ subject, topic, file, id }: { subject: string; topic: str
           {open ? (
             <>
               <div className="well card__answer">
-                <h3>A model answer</h3>
+                <h3>{t("question.modelAnswer")}</h3>
                 <div className="well__text">
                   <Rich text={question.explanation} />
                 </div>
@@ -75,7 +78,7 @@ function OneQuestion({ subject, topic, file, id }: { subject: string; topic: str
                   rateCard(question.uid, false);
                 }}
               >
-                Show the answer
+                {t("question.showAnswer")}
               </button>
             </div>
           )}
@@ -97,7 +100,7 @@ function OneQuestion({ subject, topic, file, id }: { subject: string; topic: str
           setGiven(next);
           record(question.uid, isRight(question, next));
         }}
-        label={question.topicName}
+        label={topicName(question)}
         tools={<SaveButton uid={question.uid} />}
         lang={lang}
       >

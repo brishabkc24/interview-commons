@@ -7,19 +7,22 @@ import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { loadSearch } from "../lib/bank";
 import type { Found } from "../lib/bank";
 import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useWords } from "../lib/words";
+import type { Key } from "../lib/words";
 
 const MOST = 60;
-const KIND: Record<string, string> = { mcq: "Multiple choice", multi: "Choose all", tf: "True or false", num: "Type the number", order: "Put in order", qa: "Card" };
+const KIND: Record<string, Key> = { mcq: "question.kindMcq", multi: "question.kindMulti", tf: "question.kindTf", num: "question.kindNum", order: "question.kindOrder", qa: "question.kindQa" };
 
 export function Search() {
   const bank = useBank();
   const lang = useLang();
   const dir = useDir();
+  const { t } = useWords();
   const [params, setParams] = useSearchParams();
   const query = params.get("q") ?? "";
   const asked = useDeferredValue(query);
   const loaded = useLoad(() => loadSearch(lang), [lang]);
-  useTitle("Search");
+  useTitle(t("search.title"));
 
   const names = useMemo(() => {
     const map = new Map<string, string>();
@@ -40,11 +43,11 @@ export function Search() {
   return (
     <>
       <header className="head">
-        <h1>Search</h1>
+        <h1>{t("search.title")}</h1>
       </header>
       <div className="searchbox">
         <label className="visually-hidden" htmlFor="search">
-          Search the questions
+          {t("shell.search")}
         </label>
         <input
           id="search"
@@ -52,7 +55,7 @@ export function Search() {
           type="search"
           autoFocus
           autoComplete="off"
-          placeholder="Try: deadlock, compound interest, left join"
+          placeholder={t("search.placeholder")}
           value={query}
           onChange={(event) => setParams(event.target.value ? { q: event.target.value } : {}, { replace: true })}
         />
@@ -62,13 +65,13 @@ export function Search() {
       ) : !loaded.data ? (
         <Skeleton rows={5} />
       ) : !asked.trim() ? (
-        <p className="muted searchnote">{loaded.data.length.toLocaleString("en")} questions and cards to search. It looks at the start of each question and at topic names.</p>
+        <p className="muted searchnote">{t("search.note", { n: loaded.data.length })}</p>
       ) : !rows.length ? (
-        <Empty title="Nothing found.">Try fewer words, or a topic name.</Empty>
+        <Empty title={t("search.nothing")}>{t("search.nothingText")}</Empty>
       ) : (
         <>
           <p className="muted searchnote" role="status">
-            {total > MOST ? `Showing the first ${MOST} of ${total.toLocaleString("en")} found.` : `${total} found.`}
+            {total > MOST ? t("search.first", { most: MOST, total }) : t("search.found", { n: total })}
           </p>
           <ul className="rows">
             {rows.map(([subject, topic, file, id, kind, text]) => (
@@ -76,7 +79,7 @@ export function Search() {
                 <Link className="row" to={`/q/${subject}/${topic}/${file}/${id}`}>
                   <span dir={dir} className="row__title row__title--small clip">{text}</span>
                   <span className="row__text">
-                    {names.get(`${subject}/${topic}`)} · {KIND[kind]}
+                    {names.get(`${subject}/${topic}`)} · {KIND[kind] ? t(KIND[kind]) : kind}
                   </span>
                 </Link>
               </li>
