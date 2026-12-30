@@ -1,101 +1,156 @@
 [
   {
-    "id": "apt-percentages-01-q01",
+    "id": 1,
     "kind": "mcq",
-    "difficulty": "easy",
-    "text": "¿Cuánto es el 15 % de 240?",
-    "options": ["30", "36", "40", "45"],
-    "answer": 1,
-    "explanation": "El 15 % de 240 = 0,15 × 240 = 36."
-  },
-  {
-    "id": "apt-percentages-01-q02",
-    "kind": "mcq",
-    "difficulty": "easy",
-    "text": "Un artículo con un precio de lista de ₹800 se vende con un descuento del 25 %. ¿Cuál es el precio de venta?",
-    "options": ["₹550", "₹600", "₹640", "₹700"],
-    "answer": 1,
-    "explanation": "Descuento = 25 % de 800 = 200, así que el precio de venta = 800 − 200 = ₹600."
-  },
-  {
-    "id": "apt-percentages-01-q03",
-    "kind": "mcq",
-    "difficulty": "easy",
-    "text": "Si un número aumenta de 50 a 65, ¿cuál es el aumento porcentual?",
-    "options": ["20 %", "25 %", "30 %", "35 %"],
+    "difficulty": 2,
+    "text": "En una escuela de 1.200 estudiantes, el 55 % son niñas. El 60 % de las niñas y el 50 % de los niños aprobaron un examen. ¿Qué porcentaje de todos los estudiantes aprobó?",
+    "options": [
+      "55 %",
+      "56 %",
+      "55,5 %",
+      "54,5 %"
+    ],
     "answer": 2,
-    "explanation": "Aumento = 15. Aumento porcentual = 15/50 × 100 = 30 %."
+    "explanation": "Niñas = 660, de las cuales aprobaron 396; niños = 540, de los cuales aprobaron 270. 666/1.200 × 100 = 55,5 %."
   },
   {
-    "id": "apt-percentages-01-q04",
+    "id": 2,
     "kind": "mcq",
-    "difficulty": "medium",
-    "text": "En un examen, A obtuvo el 55 % de las calificaciones y B obtuvo el 60 %. Si la calificación máxima es de 500, ¿por cuántas calificaciones superó B a A?",
-    "options": ["20", "25", "30", "15"],
+    "difficulty": 1,
+    "text": "¿Cuánto es 5/8 escrito como porcentaje?",
+    "options": [
+      "58 %",
+      "85 %",
+      "60,5 %",
+      "62,5 %"
+    ],
+    "answer": 3,
+    "explanation": "5/8 = 0,625 = 62,5 % (un octavo es el 12,5 %, y 5 × 12,5 = 62,5)."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Un número aumentado en un 25 % se convierte en 300. ¿Cuál es el número?",
+    "options": [
+      "275",
+      "375",
+      "225",
+      "240"
+    ],
+    "answer": 3,
+    "explanation": "1,25 × número = 300, así que el número es 300 ÷ 1,25 = 240. Restar el 25 % de 300 da 225, que es el error habitual."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "¿Cuánto es el 15 % del 15 % de 4.000?",
+    "options": [
+      "1.200",
+      "600",
+      "9",
+      "90"
+    ],
+    "answer": 3,
+    "explanation": "El 15 % de 4.000 es 600, y el 15 % de 600 es 90."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "En una elección con dos candidatos, el 4 % de los votos emitidos fueron nulos. El ganador recibió el 58 % de los votos válidos y ganó por 2.400 votos. ¿Cuántos votos se emitieron en total?",
+    "options": [
+      "15.000",
+      "15.625",
+      "14.400",
+      "16.000"
+    ],
     "answer": 1,
-    "explanation": "A = 275, B = 300, diferencia = 25 calificaciones."
+    "explanation": "El margen es 58 % - 42 % = 16 % de los votos válidos, así que los votos válidos = 2400 / 0,16 = 15.000. Estos son el 96 % de todos los votos, así que los votos emitidos = 15.000 / 0,96 = 15.625."
   },
   {
-    "id": "apt-percentages-01-q05",
+    "id": 6,
     "kind": "mcq",
-    "difficulty": "medium",
-    "text": "Un comerciante marca un artículo un 20 % por encima del precio de costo y luego ofrece un descuento del 10 %. Si el precio de costo es de ₹1.000, ¿cuál es el precio de venta?",
-    "options": ["₹1.050", "₹1.080", "₹1.100", "₹1.120"],
-    "answer": 1,
-    "explanation": "Precio marcado = 1.200; después de un descuento del 10 % = 1.200 × 0,9 = ₹1.080."
-  },
-  {
-    "id": "apt-percentages-01-q06",
-    "kind": "mcq",
-    "difficulty": "medium",
-    "text": "La población de una ciudad aumenta un 10 % cada año. Si la población actual es de 20.000, ¿cuál será después de 2 años?",
-    "options": ["22.000", "24.000", "24.200", "24.400"],
+    "difficulty": 1,
+    "text": "Una lechería vende 3.600 litros de leche en una semana, de los cuales 1.260 litros se venden por la mañana. ¿Qué porcentaje de la leche de la semana se vende por la mañana?",
+    "options": [
+      "28,57 %",
+      "36 %",
+      "35 %",
+      "65 %"
+    ],
     "answer": 2,
-    "explanation": "20.000 × 1,1 × 1,1 = 24.200."
+    "explanation": "1.260/3.600 × 100 = 35 %."
   },
   {
-    "id": "apt-percentages-01-q07",
+    "id": 7,
     "kind": "mcq",
-    "difficulty": "medium",
-    "text": "Si el precio de un artículo aumenta un 25 %, ¿en qué porcentaje debe reducirse el consumo para que el gasto no cambie?",
-    "options": ["20 %", "25 %", "22 %", "18 %"],
+    "difficulty": 2,
+    "text": "Sunita gana un 25 % más que Ramesh. ¿En qué porcentaje es menor el ingreso de Ramesh que el de Sunita?",
+    "options": [
+      "20 %",
+      "22,5 %",
+      "15 %",
+      "25 %"
+    ],
     "answer": 0,
-    "explanation": "Reducción necesaria = 25/125 × 100 = 20 %."
+    "explanation": "Si Ramesh gana 100, Sunita gana 125. La diferencia de 25 como proporción de 125 es 25/125 x 100 = 20 %."
   },
   {
-    "id": "apt-percentages-01-q08",
+    "id": 8,
     "kind": "mcq",
-    "difficulty": "medium",
-    "text": "Un estudiante debe obtener el 40 % para aprobar. Obtiene 150 calificaciones y reprueba por 10 calificaciones. ¿Cuáles son las calificaciones máximas?",
-    "options": ["350", "400", "450", "500"],
+    "difficulty": 1,
+    "text": "Escrito como porcentaje, el decimal 0,045 es",
+    "options": [
+      "45 %",
+      "4,5 %",
+      "0,45 %",
+      "0,045 %"
+    ],
     "answer": 1,
-    "explanation": "Calificaciones para aprobar = 160 = 40 % del máximo, así que el máximo = 160/0,4 = 400."
+    "explanation": "Multiplica por 100: 0,045 × 100 = 4,5 %."
   },
   {
-    "id": "apt-percentages-01-q09",
+    "id": 9,
     "kind": "mcq",
-    "difficulty": "hard",
-    "text": "Un número primero se aumenta un 20 % y luego se disminuye un 20 %. ¿Cuál es el cambio porcentual neto?",
-    "options": ["0 %", "Disminución del 4 %", "Aumento del 4 %", "Disminución del 2 %"],
-    "answer": 1,
-    "explanation": "1,2 × 0,8 = 0,96, una disminución neta del 4 %."
+    "difficulty": 1,
+    "text": "Si el 20 % de A es igual al 30 % de B, ¿cuál es la proporción A : B?",
+    "options": [
+      "3 : 2",
+      "2 : 3",
+      "1 : 3",
+      "6 : 1"
+    ],
+    "answer": 0,
+    "explanation": "0,2A = 0,3B da A/B = 0,3/0,2 = 3/2, así que A : B = 3 : 2."
   },
   {
-    "id": "apt-percentages-01-q10",
+    "id": 10,
     "kind": "mcq",
-    "difficulty": "hard",
-    "text": "En una mezcla de 60 litros, la leche y el agua están en una proporción de 2:1. ¿Cuánta agua debe agregarse para que la proporción sea de 1:2?",
-    "options": ["40 litros", "60 litros", "20 litros", "80 litros"],
-    "answer": 1,
-    "explanation": "Leche = 40 L, agua = 20 L. Para una proporción de 1:2, el agua debe ser de 80 L, así que se agregan 60 L."
+    "difficulty": 2,
+    "text": "La estatura de A es un 60 % mayor que la de B. ¿En qué porcentaje es menor la estatura de B que la de A?",
+    "options": [
+      "62,5 %",
+      "40 %",
+      "37,5 %",
+      "60 %"
+    ],
+    "answer": 2,
+    "explanation": "Toma B = 100, así que A = 160. B es 60 menor que A, y 60/160 = 37,5 %."
   },
   {
-    "id": "apt-percentages-01-q11",
+    "id": 11,
     "kind": "mcq",
-    "difficulty": "hard",
-    "text": "El salario de A es un 50 % mayor que el de B, y el salario de B es un 25 % mayor que el de C. ¿En qué porcentaje es el salario de A mayor que el de C?",
-    "options": ["75 %", "87,5 %", "80 %", "100 %"],
+    "difficulty": 2,
+    "text": "Una reunión de equipo en una oficina de TI dura 45 minutos. ¿Qué porcentaje de un bloque de trabajo de 2,5 horas es esto?",
+    "options": [
+      "18 %",
+      "30 %",
+      "25 %",
+      "45 %"
+    ],
     "answer": 1,
-    "explanation": "A = 1,5 × 1,25 × C = 1,875 C, así que A es un 87,5 % mayor que C."
+    "explanation": "2,5 horas = 150 minutos, y 45/150 × 100 = 30 %."
   }
 ]
