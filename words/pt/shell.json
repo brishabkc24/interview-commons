@@ -1,0 +1,20 @@
+{
+  "skip": "Pular para o conteúdo",
+  "wordmark": "{site}, início",
+  "nav": "Principal",
+  "home": "Início",
+  "progress": "Progresso",
+  "saved": "Salvas",
+  "contribute": "Contribuir",
+  "language": "Idioma das questões",
+  "search": "Buscar nas questões",
+  "toLight": "Mudar para o tema claro",
+  "toDark": "Mudar para o tema escuro",
+  "foot": "Gratuito e de código aberto sob a licença MIT. Sem anúncios, sem conta: seu progresso fica neste navegador. <a>Código no GitHub</a>",
+  "leave": "Sair",
+  "loading": "Carregando",
+  "retry": "Tentar de novo",
+  "nothingHere": "Não há nada neste endereço.",
+  "nothingHereText": "O link pode ser antigo ou ter sido digitado errado.",
+  "goHome": "Ir para o início"
+}
